@@ -1,0 +1,220 @@
+:root {
+  --color-primary: #3498db;
+  --color-secondary: #2ecc71;
+  --color-accent: #e74c3c;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+  margin-bottom: 30px;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.ejemplo {
+  margin-bottom: 40px;
+  padding: 20px;
+  border: 1px solid #ddd;
+}
+
+/* ================================
+   1. FORMATOS DE COLOR
+   ================================ */
+.color-box {
+  padding: 15px;
+  margin: 8px 0;
+  color: white;
+  font-weight: 500;
+}
+
+.nombre {
+  background-color: tomato;
+}
+
+.hex {
+  background-color: #3498db;
+}
+
+.hex-short {
+  background-color: #f00;
+}
+
+.rgb {
+  background-color: rgb(46, 204, 113);
+}
+
+.hsl {
+  background-color: hsl(280, 60%, 50%);
+}
+
+/* ================================
+   2. TRANSPARENCIA
+   ================================ */
+.fondo-patron {
+  background: repeating-linear-gradient(
+    45deg,
+    #ccc,
+    #ccc 10px,
+    #fff 10px,
+    #fff 20px
+  );
+  padding: 10px;
+}
+
+.alpha-box {
+  padding: 15px;
+  margin: 8px 0;
+  color: white;
+  font-weight: 500;
+}
+
+.rgba {
+  background-color: rgba(231, 76, 60, 0.7);
+}
+
+.hsla {
+  background-color: hsla(280, 60%, 50%, 0.5);
+}
+
+.hex-alpha {
+  background-color: #3498db80;
+}
+
+/* ================================
+   3. PROPIEDADES QUE USAN COLOR
+   ================================ */
+.prop-color {
+  color: #e74c3c;
+  padding: 10px;
+  background: #f5f5f5;
+  margin: 8px 0;
+}
+
+.prop-background {
+  background-color: #3498db;
+  color: white;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+.prop-border {
+  border: 4px solid #2ecc71;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+.prop-outline {
+  outline: 4px solid #9b59b6;
+  padding: 10px;
+  margin: 8px 0;
+  background: #f5f5f5;
+}
+
+.prop-shadow {
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  margin: 8px 0;
+  background: #f5f5f5;
+}
+
+/* ================================
+   4. CURRENTCOLOR
+   ================================ */
+.current-color-demo {
+  color: #e74c3c;
+  padding: 15px;
+  background: #f5f5f5;
+}
+
+.current-color-demo span {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 3px solid currentColor;
+}
+
+/* ================================
+   5. HSL EXPLICADO
+   ================================ */
+.hsl-demo {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.hsl-demo div {
+  flex: 1;
+  padding: 15px;
+  text-align: center;
+  color: white;
+  font-size: 14px;
+}
+
+.hsl-h0 {
+  background-color: hsl(0, 70%, 50%);
+}
+.hsl-h120 {
+  background-color: hsl(120, 70%, 40%);
+}
+.hsl-h240 {
+  background-color: hsl(240, 70%, 50%);
+}
+
+.hsl-s100 {
+  background-color: hsl(200, 100%, 50%);
+}
+.hsl-s50 {
+  background-color: hsl(200, 50%, 50%);
+}
+.hsl-s0 {
+  background-color: hsl(200, 0%, 50%);
+}
+
+.hsl-l75 {
+  background-color: hsl(200, 70%, 75%);
+  color: #333;
+}
+.hsl-l50 {
+  background-color: hsl(200, 70%, 50%);
+}
+.hsl-l25 {
+  background-color: hsl(200, 70%, 25%);
+}
+
+/* ================================
+   6. VARIABLES CSS
+   ================================ */
+.variables-demo {
+  display: flex;
+  gap: 10px;
+}
+
+.variables-demo div {
+  flex: 1;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  font-size: 14px;
+}
+
+.var-primary {
+  background-color: var(--color-primary);
+}
+
+.var-secondary {
+  background-color: var(--color-secondary);
+}
+
+.var-accent {
+  background-color: var(--color-accent);
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Colores en CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Colores en CSS</h1>
+
+    <!-- FORMATOS DE COLOR -->
+    <section class="ejemplo">
+      <h2>1. Formatos de Color</h2>
+
+      <div class="color-box nombre">Nombre: red, blue, tomato</div>
+      <div class="color-box hex">Hexadecimal: #3498db</div>
+      <div class="color-box hex-short">Hex corto: #f00 = #ff0000</div>
+      <div class="color-box rgb">RGB: rgb(46, 204, 113)</div>
+      <div class="color-box hsl">HSL: hsl(280, 60%, 50%)</div>
+    </section>
+
+    <!-- TRANSPARENCIA -->
+    <section class="ejemplo">
+      <h2>2. Transparencia (Canal Alpha)</h2>
+
+      <div class="fondo-patron">
+        <div class="alpha-box rgba">rgba(231, 76, 60, 0.7)</div>
+        <div class="alpha-box hsla">hsla(280, 60%, 50%, 0.5)</div>
+        <div class="alpha-box hex-alpha">#3498db80 (hex con alpha)</div>
+      </div>
+    </section>
+
+    <!-- PROPIEDADES QUE USAN COLOR -->
+    <section class="ejemplo">
+      <h2>3. Propiedades que usan color</h2>
+
+      <p class="prop-color">color: texto</p>
+      <p class="prop-background">background-color: fondo</p>
+      <p class="prop-border">border-color: borde</p>
+      <p class="prop-outline">outline-color: contorno</p>
+      <p class="prop-shadow">box-shadow: sombra</p>
+    </section>
+
+    <!-- CURRENTCOLOR -->
+    <section class="ejemplo">
+      <h2>4. currentColor</h2>
+      <p>Hereda el valor de la propiedad color</p>
+
+      <div class="current-color-demo">
+        Este div tiene color: #e74c3c
+        <span>El borde usa currentColor</span>
+      </div>
+    </section>
+
+    <!-- HSL EXPLICADO -->
+    <section class="ejemplo">
+      <h2>5. HSL explicado</h2>
+      <p>Hue (tono), Saturation (saturación), Lightness (luminosidad)</p>
+
+      <div class="hsl-demo">
+        <div class="hsl-h0">H: 0° (rojo)</div>
+        <div class="hsl-h120">H: 120° (verde)</div>
+        <div class="hsl-h240">H: 240° (azul)</div>
+      </div>
+
+      <div class="hsl-demo">
+        <div class="hsl-s100">S: 100%</div>
+        <div class="hsl-s50">S: 50%</div>
+        <div class="hsl-s0">S: 0% (gris)</div>
+      </div>
+
+      <div class="hsl-demo">
+        <div class="hsl-l75">L: 75% (claro)</div>
+        <div class="hsl-l50">L: 50% (medio)</div>
+        <div class="hsl-l25">L: 25% (oscuro)</div>
+      </div>
+    </section>
+
+    <!-- VARIABLES CSS -->
+    <section class="ejemplo">
+      <h2>6. Variables CSS para colores</h2>
+
+      <div class="variables-demo">
+        <div class="var-primary">--color-primary</div>
+        <div class="var-secondary">--color-secondary</div>
+        <div class="var-accent">--color-accent</div>
+      </div>
+    </section>
+  </body>
+</html>

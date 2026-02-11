@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flexbox Avanzado</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Flexbox - Conceptos Avanzados</h1>
+      <p>Propiedades de los items y técnicas avanzadas</p>
+      <nav>
+        <a href="../basico/index.html">← Volver a Flexbox Básico</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- SECCIÓN 1: Propiedades de los Items -->
+      <section class="seccion">
+        <h2>1. Propiedades de los Items Flex</h2>
+        <p>
+          Estas propiedades se aplican a los <strong>hijos</strong> del
+          contenedor flex, no al contenedor.
+        </p>
+
+        <div class="resumen-propiedades">
+          <div class="prop">
+            <code>flex-grow</code>
+            <span>Capacidad de crecer</span>
+          </div>
+          <div class="prop">
+            <code>flex-shrink</code>
+            <span>Capacidad de encogerse</span>
+          </div>
+          <div class="prop">
+            <code>flex-basis</code>
+            <span>Tamaño base</span>
+          </div>
+          <div class="prop">
+            <code>flex</code>
+            <span>Shorthand de los 3</span>
+          </div>
+          <div class="prop">
+            <code>align-self</code>
+            <span>Alineación individual</span>
+          </div>
+          <div class="prop">
+            <code>order</code>
+            <span>Orden visual</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: flex-grow -->
+      <section class="seccion">
+        <h2>2. flex-grow</h2>
+        <p>
+          Define cuánto puede <strong>crecer</strong> un item para llenar el
+          espacio disponible. El valor por defecto es 0 (no crece).
+        </p>
+
+        <div class="demos-vertical">
+          <div class="demo-box">
+            <h4>Todos con flex-grow: 0 (default)</h4>
+            <div class="contenedor-flex">
+              <div class="item grow-0">grow: 0</div>
+              <div class="item grow-0">grow: 0</div>
+              <div class="item grow-0">grow: 0</div>
+            </div>
+            <p class="nota">No ocupan espacio extra</p>
+          </div>
+
+          <div class="demo-box">
+            <h4>Todos con flex-grow: 1</h4>
+            <div class="contenedor-flex">
+              <div class="item grow-1">grow: 1</div>
+              <div class="item grow-1">grow: 1</div>
+              <div class="item grow-1">grow: 1</div>
+            </div>
+            <p class="nota">Comparten el espacio extra equitativamente</p>
+          </div>
+
+          <div class="demo-box">
+            <h4>Diferentes valores de flex-grow</h4>
+            <div class="contenedor-flex">
+              <div class="item grow-1">grow: 1</div>
+              <div class="item grow-2">grow: 2</div>
+              <div class="item grow-1">grow: 1</div>
+            </div>
+            <p class="nota">El del medio recibe el doble de espacio extra</p>
+          </div>
+
+          <div class="demo-box">
+            <h4>Solo uno crece</h4>
+            <div class="contenedor-flex">
+              <div class="item grow-0">grow: 0</div>
+              <div class="item grow-1">grow: 1</div>
+              <div class="item grow-0">grow: 0</div>
+            </div>
+            <p class="nota">Solo el del medio toma todo el espacio extra</p>
+          </div>
+        </div>
+
+        <pre><code>.item {
+    flex-grow: 0;  /* No crece (default) */
+    flex-grow: 1;  /* Crece para llenar espacio */
+    flex-grow: 2;  /* Crece el doble que flex-grow: 1 */
+}</code></pre>
+      </section>
+
+      <!-- SECCIÓN 3: flex-shrink -->
+      <section class="seccion">
+        <h2>3. flex-shrink</h2>
+        <p>
+          Define cuánto puede <strong>encogerse</strong> un item cuando no hay
+          suficiente espacio. El valor por defecto es 1.
+        </p>
+
+        <div class="demos-vertical">
+          <div class="demo-box">
+            <h4>Todos con flex-shrink: 1 (default)</h4>
+            <div class="contenedor-flex contenedor-pequeno">
+              <div class="item item-grande-shrink shrink-1">shrink: 1</div>
+              <div class="item item-grande-shrink shrink-1">shrink: 1</div>
+              <div class="item item-grande-shrink shrink-1">shrink: 1</div>
+            </div>
+            <p class="nota">Todos se encogen proporcionalmente</p>
+          </div>
+
+          <div class="demo-box">
+            <h4>Uno con flex-shrink: 0 (no se encoge)</h4>
+            <div class="contenedor-flex contenedor-pequeno">
+              <div class="item item-grande-shrink shrink-0">shrink: 0</div>
+              <div class="item item-grande-shrink shrink-1">shrink: 1</div>
+              <div class="item item-grande-shrink shrink-1">shrink: 1</div>
+            </div>
+            <p class="nota">
+              El primero mantiene su tamaño, los otros se encogen más
+            </p>
+          </div>
+
+          <div class="demo-box">
+            <h4>Diferentes valores de shrink</h4>
+            <div class="contenedor-flex contenedor-pequeno">
+              <div class="item item-grande-shrink shrink-1">shrink: 1</div>
+              <div class="item item-grande-shrink shrink-3">shrink: 3</div>
+              <div class="item item-grande-shrink shrink-1">shrink: 1</div>
+            </div>
+            <p class="nota">El del medio se encoge 3 veces más que los otros</p>
+          </div>
+        </div>
+
+        <pre><code>.item {
+    flex-shrink: 1;  /* Se encoge si es necesario (default) */
+    flex-shrink: 0;  /* No se encoge nunca */
+    flex-shrink: 3;  /* Se encoge 3 veces más */
+}</code></pre>
+      </section>
+
+      <!-- SECCIÓN 4: flex-basis -->
+      <section class="seccion">
+        <h2>4. flex-basis</h2>
+        <p>
+          Define el tamaño <strong>inicial</strong> de un item antes de que se
+          distribuya el espacio extra.
+        </p>
+
+        <div class="demos-vertical">
+          <div class="demo-box">
+            <h4>flex-basis: auto (default) - usa el contenido</h4>
+            <div class="contenedor-flex">
+              <div class="item basis-auto">Corto</div>
+              <div class="item basis-auto">Texto más largo</div>
+              <div class="item basis-auto">X</div>
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <h4>flex-basis: 150px - tamaño fijo inicial</h4>
+            <div class="contenedor-flex">
+              <div class="item basis-150">150px</div>
+              <div class="item basis-150">150px</div>
+              <div class="item basis-150">150px</div>
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <h4>flex-basis: 30% - porcentaje del contenedor</h4>
+            <div class="contenedor-flex">
+              <div class="item basis-30">30%</div>
+              <div class="item basis-30">30%</div>
+              <div class="item basis-30">30%</div>
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <h4>flex-basis: 0 con flex-grow: 1 - ignora contenido</h4>
+            <div class="contenedor-flex">
+              <div class="item basis-0-grow">Texto corto</div>
+              <div class="item basis-0-grow">Texto muuuuucho más largo</div>
+              <div class="item basis-0-grow">X</div>
+            </div>
+            <p class="nota">
+              Todos tienen el mismo ancho sin importar el contenido
+            </p>
+          </div>
+        </div>
+
+        <pre><code>.item {
+    flex-basis: auto;   /* Tamaño basado en contenido (default) */
+    flex-basis: 150px;  /* Tamaño inicial fijo */
+    flex-basis: 30%;    /* Porcentaje del contenedor */
+    flex-basis: 0;      /* Ignora el contenido */
+}</code></pre>
+      </section>
+
+      <!-- SECCIÓN 5: flex (shorthand) -->
+      <section class="seccion">
+        <h2>5. flex (shorthand)</h2>
+        <p>
+          Combina <code>flex-grow</code>, <code>flex-shrink</code> y
+          <code>flex-basis</code> en una sola propiedad.
+        </p>
+
+        <div class="tabla-flex">
+          <div class="fila-tabla fila-header">
+            <div>Shorthand</div>
+            <div>Equivalente</div>
+            <div>Uso común</div>
+          </div>
+          <div class="fila-tabla">
+            <div><code>flex: 0 1 auto</code></div>
+            <div>grow: 0, shrink: 1, basis: auto</div>
+            <div>Default (initial)</div>
+          </div>
+          <div class="fila-tabla">
+            <div><code>flex: 1</code></div>
+            <div>grow: 1, shrink: 1, basis: 0</div>
+            <div>Items iguales que llenan espacio</div>
+          </div>
+          <div class="fila-tabla">
+            <div><code>flex: auto</code></div>
+            <div>grow: 1, shrink: 1, basis: auto</div>
+            <div>Crece/encoge basado en contenido</div>
+          </div>
+          <div class="fila-tabla">
+            <div><code>flex: none</code></div>
+            <div>grow: 0, shrink: 0, basis: auto</div>
+            <div>Item rígido (no flexible)</div>
+          </div>
+          <div class="fila-tabla">
+            <div><code>flex: 2 1 200px</code></div>
+            <div>grow: 2, shrink: 1, basis: 200px</div>
+            <div>Personalizado</div>
+          </div>
+        </div>
+
+        <div class="demo-box" style="margin-top: 20px">
+          <h4>Ejemplo práctico: flex: 1 para columnas iguales</h4>
+          <div class="contenedor-flex">
+            <div class="item flex-1">flex: 1</div>
+            <div class="item flex-1">flex: 1</div>
+            <div class="item flex-1">flex: 1</div>
+          </div>
+        </div>
+
+        <pre><code>/* Recomendación: usar el shorthand */
+.item {
+    flex: 1;           /* Flexible, tamaños iguales */
+    flex: none;        /* Rígido */
+    flex: 2 1 200px;   /* grow shrink basis */
+}</code></pre>
+      </section>
+
+      <!-- SECCIÓN 6: align-self -->
+      <section class="seccion">
+        <h2>6. align-self</h2>
+        <p>
+          Permite a un item <strong>individual</strong> sobrescribir el
+          <code>align-items</code> del contenedor.
+        </p>
+
+        <div class="demo-box">
+          <h4>
+            Contenedor con align-items: flex-start, items individuales
+            diferentes
+          </h4>
+          <div class="contenedor-flex ai-start contenedor-alto">
+            <div class="item">default<br />(flex-start)</div>
+            <div class="item align-center">align-self:<br />center</div>
+            <div class="item align-end">align-self:<br />flex-end</div>
+            <div class="item align-stretch">align-self:<br />stretch</div>
+          </div>
+        </div>
+
+        <pre><code>.contenedor {
+    display: flex;
+    align-items: flex-start;
+}
+
+.item-especial {
+    align-self: center;     /* Se centra individualmente */
+    align-self: flex-end;   /* Va al final del eje cruzado */
+    align-self: stretch;    /* Se estira */
+}</code></pre>
+      </section>
+
+      <!-- SECCIÓN 7: order -->
+      <section class="seccion">
+        <h2>7. order</h2>
+        <p>
+          Cambia el <strong>orden visual</strong> de los items sin modificar el
+          HTML. El valor por defecto es 0.
+        </p>
+
+        <div class="demos-vertical">
+          <div class="demo-box">
+            <h4>Sin order (orden del HTML: 1, 2, 3, 4, 5)</h4>
+            <div class="contenedor-flex">
+              <div class="item">1</div>
+              <div class="item">2</div>
+              <div class="item">3</div>
+              <div class="item">4</div>
+              <div class="item">5</div>
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <h4>Con order personalizado</h4>
+            <div class="contenedor-flex">
+              <div class="item order-3">1 (order: 3)</div>
+              <div class="item order-1">2 (order: 1)</div>
+              <div class="item order-5">3 (order: 5)</div>
+              <div class="item order-2">4 (order: 2)</div>
+              <div class="item order-4">5 (order: 4)</div>
+            </div>
+            <p class="nota">Visual: 2, 4, 1, 5, 3</p>
+          </div>
+
+          <div class="demo-box">
+            <h4>Negativo para ir primero</h4>
+            <div class="contenedor-flex">
+              <div class="item">A (order: 0)</div>
+              <div class="item">B (order: 0)</div>
+              <div class="item order-neg">C (order: -1)</div>
+            </div>
+            <p class="nota">C aparece primero aunque está último en el HTML</p>
+          </div>
+        </div>
+
+        <pre><code>.item {
+    order: 0;   /* Default */
+    order: 1;   /* Va después de los items con order 0 */
+    order: -1;  /* Va antes de los items con order 0 */
+}</code></pre>
+      </section>
+
+      <!-- SECCIÓN 8: align-content -->
+      <section class="seccion">
+        <h2>8. align-content</h2>
+        <p>
+          Alinea las <strong>líneas</strong> del contenedor cuando hay múltiples
+          filas (requiere <code>flex-wrap: wrap</code>).
+        </p>
+
+        <div class="grid-demos">
+          <div class="demo-box">
+            <h4>flex-start</h4>
+            <div
+              class="contenedor-flex wrap-wrap ac-start contenedor-multilinea"
+            >
+              <div class="item item-wrap">1</div>
+              <div class="item item-wrap">2</div>
+              <div class="item item-wrap">3</div>
+              <div class="item item-wrap">4</div>
+              <div class="item item-wrap">5</div>
+              <div class="item item-wrap">6</div>
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <h4>center</h4>
+            <div
+              class="contenedor-flex wrap-wrap ac-center contenedor-multilinea"
+            >
+              <div class="item item-wrap">1</div>
+              <div class="item item-wrap">2</div>
+              <div class="item item-wrap">3</div>
+              <div class="item item-wrap">4</div>
+              <div class="item item-wrap">5</div>
+              <div class="item item-wrap">6</div>
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <h4>space-between</h4>
+            <div
+              class="contenedor-flex wrap-wrap ac-between contenedor-multilinea"
+            >
+              <div class="item item-wrap">1</div>
+              <div class="item item-wrap">2</div>
+              <div class="item item-wrap">3</div>
+              <div class="item item-wrap">4</div>
+              <div class="item item-wrap">5</div>
+              <div class="item item-wrap">6</div>
+            </div>
+          </div>
+
+          <div class="demo-box">
+            <h4>space-around</h4>
+            <div
+              class="contenedor-flex wrap-wrap ac-around contenedor-multilinea"
+            >
+              <div class="item item-wrap">1</div>
+              <div class="item item-wrap">2</div>
+              <div class="item item-wrap">3</div>
+              <div class="item item-wrap">4</div>
+              <div class="item item-wrap">5</div>
+              <div class="item item-wrap">6</div>
+            </div>
+          </div>
+        </div>
+
+        <pre><code>.contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start | center | space-between | space-around | stretch;
+}</code></pre>
+      </section>
+
+      <!-- SECCIÓN 9: Patrones Comunes -->
+      <section class="seccion">
+        <h2>9. Patrones Comunes</h2>
+
+        <div class="demos-vertical">
+          <div class="demo-box">
+            <h4>Navbar con logo a la izquierda y menú a la derecha</h4>
+            <div class="contenedor-flex patron-navbar">
+              <div class="logo">🏠 Logo</div>
+              <nav class="menu-nav">
+                <a href="#">Inicio</a>
+                <a href="#">Acerca</a>
+                <a href="#">Contacto</a>
+              </nav>
+            </div>
+            <pre><code>.navbar { display: flex; justify-content: space-between; align-items: center; }</code></pre>
+          </div>
+
+          <div class="demo-box">
+            <h4>Card con footer pegado abajo</h4>
+            <div class="contenedor-flex patron-cards">
+              <div class="card">
+                <h5>Card corta</h5>
+                <p>Poco contenido</p>
+                <button>Acción</button>
+              </div>
+              <div class="card">
+                <h5>Card larga</h5>
+                <p>
+                  Este es un contenido mucho más largo que hace que la card
+                  tenga más altura.
+                </p>
+                <button>Acción</button>
+              </div>
+              <div class="card">
+                <h5>Card media</h5>
+                <p>Contenido intermedio aquí.</p>
+                <button>Acción</button>
+              </div>
+            </div>
+            <pre><code>.card { display: flex; flex-direction: column; }
+.card button { margin-top: auto; } /* Empuja al fondo */</code></pre>
+          </div>
+
+          <div class="demo-box">
+            <h4>Input con botón adjunto</h4>
+            <div class="contenedor-flex patron-input">
+              <input type="text" placeholder="Buscar..." />
+              <button>🔍</button>
+            </div>
+            <pre><code>.input-group { display: flex; }
+.input-group input { flex: 1; }
+.input-group button { flex: none; }</code></pre>
+          </div>
+
+          <div class="demo-box">
+            <h4>Holy Grail Layout (Header, Sidebar, Main, Sidebar, Footer)</h4>
+            <div class="holy-grail">
+              <header class="hg-header">Header</header>
+              <div class="hg-body">
+                <aside class="hg-sidebar-left">Sidebar</aside>
+                <main class="hg-main">Main Content</main>
+                <aside class="hg-sidebar-right">Ads</aside>
+              </div>
+              <footer class="hg-footer">Footer</footer>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <a href="../basico/index.html">← Volver a Flexbox Básico</a> | Flexbox
+        Avanzado
+      </p>
+    </footer>
+  </body>
+</html>

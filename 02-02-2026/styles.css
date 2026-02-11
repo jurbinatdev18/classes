@@ -1,0 +1,374 @@
+/* ===========================================
+   FLEXBOX BÁSICO - STYLES.CSS
+   =========================================== */
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #eee;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 40px 30px;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+  border-radius: 15px;
+  color: white;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 15px;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 20px;
+  border-radius: 25px;
+  transition: background 0.3s;
+}
+
+header nav a:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Secciones */
+.seccion {
+  background: #16213e;
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.seccion h2 {
+  color: #00b894;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #00b894;
+}
+
+.seccion > p {
+  margin-bottom: 20px;
+  color: #b2bec3;
+}
+
+/* Conceptos clave */
+.conceptos-clave {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.concepto {
+  background: #0f3460;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  border-left: 4px solid #00b894;
+}
+
+.concepto h4 {
+  color: #00cec9;
+  margin-bottom: 8px;
+}
+
+.concepto p {
+  color: #b2bec3;
+  font-size: 0.9rem;
+}
+
+/* Code */
+code {
+  font-family: 'Consolas', 'Monaco', monospace;
+  background: #2d3436;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #fd79a8;
+  font-size: 0.9rem;
+}
+
+pre {
+  background: #2d3436;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-top: 20px;
+  border-left: 4px solid #00b894;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: #dfe6e9;
+  display: block;
+  line-height: 1.8;
+}
+
+/* Demo boxes */
+.demo-box {
+  background: #0f3460;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.demo-box h4 {
+  color: #74b9ff;
+  margin-bottom: 15px;
+  font-size: 0.95rem;
+}
+
+/* Comparación lado a lado */
+.comparacion {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Grid de demos */
+.grid-demos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Demos verticales */
+.demos-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ===========================================
+   CONTENEDORES FLEX DE DEMOSTRACIÓN
+   =========================================== */
+
+/* Contenedor normal (sin flex) */
+.contenedor-normal {
+  background: #2d3436;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px dashed #636e72;
+}
+
+/* Contenedor flex básico */
+.contenedor-flex {
+  display: flex;
+  background: #2d3436;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #00b894;
+}
+
+/* Items */
+.item {
+  background: linear-gradient(135deg, #00b894, #00cec9);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-align: center;
+  min-width: 50px;
+}
+
+.contenedor-normal .item {
+  margin-bottom: 5px;
+}
+
+.contenedor-normal .item:last-child {
+  margin-bottom: 0;
+}
+
+/* ===========================================
+   FLEX-DIRECTION
+   =========================================== */
+
+.dir-row {
+  flex-direction: row;
+}
+
+.dir-row-reverse {
+  flex-direction: row-reverse;
+}
+
+.dir-column {
+  flex-direction: column;
+}
+
+.dir-column-reverse {
+  flex-direction: column-reverse;
+}
+
+/* ===========================================
+   JUSTIFY-CONTENT
+   =========================================== */
+
+.jc-start {
+  justify-content: flex-start;
+}
+
+.jc-end {
+  justify-content: flex-end;
+}
+
+.jc-center {
+  justify-content: center;
+}
+
+.jc-between {
+  justify-content: space-between;
+}
+
+.jc-around {
+  justify-content: space-around;
+}
+
+.jc-evenly {
+  justify-content: space-evenly;
+}
+
+/* ===========================================
+   ALIGN-ITEMS
+   =========================================== */
+
+.contenedor-alto {
+  min-height: 120px;
+}
+
+.ai-stretch {
+  align-items: stretch;
+}
+
+.ai-start {
+  align-items: flex-start;
+}
+
+.ai-end {
+  align-items: flex-end;
+}
+
+.ai-center {
+  align-items: center;
+}
+
+.ai-baseline {
+  align-items: baseline;
+}
+
+.item-sin-altura {
+  padding: 15px 25px;
+  height: auto;
+}
+
+/* ===========================================
+   GAP
+   =========================================== */
+
+.gap-20 {
+  gap: 20px;
+}
+
+/* ===========================================
+   CENTRADO PERFECTO
+   =========================================== */
+
+.centrado-perfecto {
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.item-grande {
+  padding: 30px 50px;
+  font-size: 1.2rem;
+}
+
+/* ===========================================
+   FLEX-WRAP
+   =========================================== */
+
+.item-ancho {
+  min-width: 120px;
+}
+
+.wrap-nowrap {
+  flex-wrap: nowrap;
+}
+
+.wrap-wrap {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wrap-reverse {
+  flex-wrap: wrap-reverse;
+  gap: 10px;
+}
+
+/* ===========================================
+   FOOTER
+   =========================================== */
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #b2bec3;
+  border-top: 1px solid #2d3436;
+  margin-top: 30px;
+}
+
+footer a {
+  color: #00b894;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .seccion {
+    padding: 20px;
+  }
+
+  .grid-demos {
+    grid-template-columns: 1fr;
+  }
+}

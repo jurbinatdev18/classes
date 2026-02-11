@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlexBox Avanzado</title>
+
+    <style>
+      * {
+        margin: 0;
+        /* box-sizing: border-box; */
+      }
+
+      /* .container-row .hijo {} */
+      .container-grow {
+        display: flex;
+        border: 2px solid red;
+        padding: 8px;
+        /* .hijo.hijo-2 */
+        .hijo {
+          border: 2px solid blue;
+          flex-grow: 1;
+          &.hijo-2 {
+            flex-grow: 3;
+          }
+        }
+
+        .hijo.hijo-5 {
+          flex-grow: 5;
+        }
+      }
+
+      .container-shrink {
+        margin-top: 20px;
+        display: flex;
+        border: 2px solid red;
+        padding: 8px;
+        .hijo {
+          border: 2px solid blue;
+          width: 150px;
+          flex-shrink: 1;
+        }
+
+        .hijo.hijo-2 {
+          flex-shrink: 3;
+        }
+
+        .hijo.hijo-5 {
+          flex-shrink: 5;
+        }
+      }
+
+      .container-basis {
+        margin-top: 20px;
+        display: flex;
+        border: 2px solid red;
+        padding: 8px;
+        .hijo {
+          border: 2px solid blue;
+          flex-basis: 100px;
+          flex-grow: 1;
+          flex-shrink: 1;
+        }
+
+        .hijo.hijo-2 {
+          flex-basis: 80px;
+          flex-grow: 3;
+          flex-shrink: 3;
+        }
+
+        .hijo.hijo-5 {
+          flex-basis: 120px;
+          flex-grow: 5;
+          flex-shrink: 5;
+        }
+      }
+
+      .container-flex {
+        margin-top: 20px;
+        display: flex;
+        border: 2px solid red;
+        padding: 8px;
+      }
+
+      .container-flex .hijo {
+        border: 2px solid blue;
+        flex: none;
+      }
+
+      .container-align-self {
+        margin-top: 20px;
+        display: flex;
+        border: 2px solid red;
+        padding: 8px;
+        height: 200px;
+        align-items: flex-start;
+      }
+      .container-align-self .hijo {
+        border: 2px solid blue;
+      }
+      .container-align-self .hijo.hijo-2 {
+        align-self: center;
+      }
+
+      .container-order {
+        margin-top: 20px;
+        display: flex;
+        border: 2px solid red;
+        padding: 8px;
+        /* height: 200px; */
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .container-order .hijo {
+        border: 2px solid blue;
+        order: 1;
+      }
+      .container-order .hijo.hijo-2 {
+        border: 2px solid blue;
+        order: -1;
+      }
+
+      .container-order .hijo.hijo-5 {
+        border: 2px solid blue;
+        order: -1000;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- <div class="container-grow">
+      <div class="hijo">Hijo 1</div>
+      <div class="hijo hijo-2">Hijo 2</div>
+      <div class="hijo">Hijo 3</div>
+      <div class="hijo">Hijo 4</div>
+      <div class="hijo hijo-5">Hijo 5</div>
+    </div>
+
+    <div class="container-shrink">
+      <div class="hijo">Hijo 1</div>
+      <div class="hijo hijo-2">Hijo 2</div>
+      <div class="hijo">Hijo 3</div>
+      <div class="hijo">Hijo 4</div>
+      <div class="hijo hijo-5">Hijo 5</div>
+    </div>
+
+    <div class="container-basis">
+      <div class="hijo">Hijo 1</div>
+      <div class="hijo hijo-2">Hijo 2</div>
+      <div class="hijo">Hijo 3</div>
+      <div class="hijo">Hijo 4</div>
+      <div class="hijo hijo-5">Hijo 5</div>
+    </div>
+
+    <div class="container-flex">
+      <div class="hijo">Hijo 1</div>
+      <div class="hijo hijo-2">Hijo 2</div>
+      <div class="hijo">Hijo 3</div>
+      <div class="hijo">Hijo 4</div>
+      <div class="hijo hijo-5">Hijo 5</div>
+    </div> -->
+
+    <!-- <div class="container-align-self">
+      <div class="hijo">Hijo 1</div>
+      <div class="hijo hijo-2">Hijo 2</div>
+      <div class="hijo">Hijo 3</div>
+      <div class="hijo">Hijo 4</div>
+      <div class="hijo hijo-5">Hijo 5</div>
+    </div> -->
+
+    <div class="container-order">
+      <div class="hijo">Hijo 1</div>
+      <div class="hijo hijo-2">Hijo 2</div>
+      <div class="hijo">Hijo 3</div>
+      <div class="hijo">Hijo 4</div>
+      <div class="hijo hijo-5">Hijo 5</div>
+    </div>
+  </body>
+</html>

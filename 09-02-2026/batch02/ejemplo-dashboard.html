@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Dashboard — Responsive con Flex</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- SIDEBAR NAV -->
+      <nav class="app-nav">
+        <div class="app-nav-logo">Panel</div>
+        <ul class="app-nav-menu">
+          <li class="active">Inicio</li>
+          <li>Usuarios</li>
+          <li>Productos</li>
+          <li>Ventas</li>
+          <li>Config</li>
+        </ul>
+      </nav>
+
+      <!-- MAIN AREA -->
+      <div class="app-main">
+        <!-- TOP BAR -->
+        <header class="topbar">
+          <h1 class="topbar-title">Dashboard</h1>
+          <div class="topbar-user">Carlos M.</div>
+        </header>
+
+        <!-- STATS -->
+        <section class="stats">
+          <div class="stat-card">
+            <span class="stat-number">1,284</span>
+            <span class="stat-label">Usuarios</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">342</span>
+            <span class="stat-label">Pedidos</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">$12,450</span>
+            <span class="stat-label">Ingresos</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">89%</span>
+            <span class="stat-label">Satisfacción</span>
+          </div>
+        </section>
+
+        <!-- PANELS -->
+        <section class="panels">
+          <div class="panel panel-main">
+            <h2>Ventas recientes</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Laptop Pro</td>
+                  <td>3</td>
+                  <td>$3,600</td>
+                </tr>
+                <tr>
+                  <td>Monitor 27"</td>
+                  <td>5</td>
+                  <td>$2,250</td>
+                </tr>
+                <tr>
+                  <td>Teclado MX</td>
+                  <td>12</td>
+                  <td>$1,080</td>
+                </tr>
+                <tr>
+                  <td>Mouse Pro</td>
+                  <td>8</td>
+                  <td>$640</td>
+                </tr>
+                <tr>
+                  <td>Webcam HD</td>
+                  <td>6</td>
+                  <td>$480</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel panel-side">
+            <h2>Actividad</h2>
+            <ul class="activity-list">
+              <li>
+                <strong>Ana G.</strong> compró Laptop Pro
+                <span class="time">hace 2h</span>
+              </li>
+              <li>
+                <strong>Luis R.</strong> se registró
+                <span class="time">hace 3h</span>
+              </li>
+              <li>
+                <strong>María T.</strong> dejó una reseña
+                <span class="time">hace 5h</span>
+              </li>
+              <li>
+                <strong>Pedro S.</strong> compró Monitor 27"
+                <span class="time">hace 6h</span>
+              </li>
+              <li>
+                <strong>Carla V.</strong> actualizó su perfil
+                <span class="time">hace 8h</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

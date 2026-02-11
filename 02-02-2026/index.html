@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Cascada en CSS</title>
+    <!-- Orden de los archivos CSS importa en la cascada -->
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="especificidad.css" />
+    <link rel="stylesheet" href="important.css" />
+  </head>
+  <body>
+    <header>
+      <h1>La Cascada en CSS</h1>
+      <p>
+        La cascada determina qué estilos se aplican cuando hay conflictos entre
+        reglas CSS.
+      </p>
+    </header>
+
+    <main>
+      <!-- SECCIÓN 1: ORDEN DE APARICIÓN -->
+      <section class="ejemplo">
+        <h2>1. Orden de Aparición</h2>
+        <p>
+          Cuando dos reglas tienen la misma especificidad, la última declarada
+          gana.
+        </p>
+
+        <div class="demo-orden">
+          <p class="parrafo-orden">
+            Este texto es AZUL porque la regla azul viene después de la roja en
+            el CSS.
+          </p>
+        </div>
+
+        <pre><code>/* En base.css */
+.parrafo-orden { color: red; }
+.parrafo-orden { color: blue; } /* ← Esta gana */</code></pre>
+      </section>
+
+      <!-- SECCIÓN 2: ESPECIFICIDAD -->
+      <section class="ejemplo">
+        <h2>2. Especificidad</h2>
+        <p>
+          La especificidad determina qué regla es más "específica" y por lo
+          tanto tiene prioridad.
+        </p>
+
+        <h3>Jerarquía de Especificidad (de menor a mayor):</h3>
+        <ul class="lista-especificidad">
+          <li><strong>Elementos</strong> (p, div, h1) = 0,0,1</li>
+          <li>
+            <strong>Clases, atributos, pseudo-clases</strong> (.clase, [attr],
+            :hover) = 0,1,0
+          </li>
+          <li><strong>IDs</strong> (#id) = 1,0,0</li>
+          <li><strong>Estilos inline</strong> (style="...") = 1,0,0,0</li>
+        </ul>
+
+        <!-- Ejemplo 2.1: Elemento vs Clase -->
+        <div class="demo-especificidad">
+          <h3>2.1 Elemento vs Clase</h3>
+          <p class="texto-especial">
+            Este párrafo es VERDE porque .texto-especial (0,1,0) > p (0,0,1)
+          </p>
+        </div>
+
+        <!-- Ejemplo 2.2: Clase vs ID -->
+        <div class="demo-especificidad">
+          <h3>2.2 Clase vs ID</h3>
+          <p id="texto-id" class="texto-clase">
+            Este texto es MORADO porque #texto-id (1,0,0) > .texto-clase (0,1,0)
+          </p>
+        </div>
+
+        <!-- Ejemplo 2.3: Combinación de selectores -->
+        <div class="demo-especificidad">
+          <h3>2.3 Combinación de Selectores</h3>
+          <div class="contenedor">
+            <p class="parrafo">
+              Este es NARANJA porque .contenedor .parrafo (0,2,0) > .parrafo
+              (0,1,0)
+            </p>
+          </div>
+        </div>
+
+        <!-- Ejemplo 2.4: Selectores complejos -->
+        <div class="demo-especificidad">
+          <h3>2.4 Calculando Especificidad</h3>
+          <div id="caja" class="caja-demo">
+            <p class="texto interno">
+              Este texto es ROSA porque:<br />
+              #caja .texto.interno (1,2,0) > .caja-demo p.texto (0,2,1)
+            </p>
+          </div>
+        </div>
+
+        <pre><code>/* Especificidad: 0,1,0 */
+.parrafo { color: gray; }
+
+/* Especificidad: 0,2,0 - ¡GANA! */
+.contenedor .parrafo { color: orange; }
+
+/* Especificidad: 1,0,0 */
+#texto-id { color: purple; }
+
+/* Especificidad: 1,2,0 - ¡GANA! */
+#caja .texto.interno { color: hotpink; }</code></pre>
+      </section>
+
+      <!-- SECCIÓN 3: !IMPORTANT -->
+      <section class="ejemplo">
+        <h2>3. !important</h2>
+        <p>
+          La declaración <code>!important</code> rompe la cascada normal y tiene
+          la máxima prioridad.
+        </p>
+
+        <div class="advertencia">
+          ⚠️ <strong>Advertencia:</strong> Usar !important es considerado mala
+          práctica. Solo úsalo como último recurso.
+        </div>
+
+        <!-- Ejemplo 3.1: !important vs especificidad alta -->
+        <div class="demo-important">
+          <h3>3.1 !important vence a todo</h3>
+          <p
+            id="super-especifico"
+            class="clase-especifica"
+            style="color: black"
+          >
+            Este texto es ROJO porque !important vence incluso al style inline
+          </p>
+        </div>
+
+        <!-- Ejemplo 3.2: !important vs !important -->
+        <div class="demo-important">
+          <h3>3.2 Cuando hay múltiples !important</h3>
+          <p class="important-batalla">
+            Cuando hay varios !important, la especificidad vuelve a importar.<br />
+            Este texto es VERDE porque tiene !important Y mayor especificidad.
+          </p>
+        </div>
+
+        <!-- Ejemplo 3.3: Orden de !important -->
+        <div class="demo-important">
+          <h3>3.3 Orden con !important</h3>
+          <p class="important-orden">
+            Con la misma especificidad y ambos !important, el último gana.<br />
+            Este texto es CYAN.
+          </p>
+        </div>
+
+        <pre><code>/* En important.css */
+
+/* Este tiene !important */
+.clase-especifica {
+    color: red !important; /* ← GANA sobre style inline */
+}
+
+/* Batalla de !important - gana mayor especificidad */
+.important-batalla { color: blue !important; }
+.demo-important .important-batalla { color: green !important; } /* ← GANA */
+
+/* Mismo selector con !important - gana el último */
+.important-orden { color: magenta !important; }
+.important-orden { color: cyan !important; } /* ← GANA */</code></pre>
+      </section>
+
+      <!-- SECCIÓN 4: RESUMEN VISUAL -->
+      <section class="ejemplo">
+        <h2>4. Resumen: Orden de Prioridad</h2>
+        <div class="resumen-cascada">
+          <div class="nivel nivel-1">1. !important (máxima prioridad)</div>
+          <div class="nivel nivel-2">2. Estilos inline (style="...")</div>
+          <div class="nivel nivel-3">3. IDs (#id)</div>
+          <div class="nivel nivel-4">4. Clases, atributos, pseudo-clases</div>
+          <div class="nivel nivel-5">5. Elementos y pseudo-elementos</div>
+          <div class="nivel nivel-6">6. Selector universal (*)</div>
+        </div>
+        <p class="nota">
+          📝 Si hay empate en especificidad, gana la regla que aparece después
+          en el código.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Ejemplo educativo sobre la Cascada en CSS</p>
+    </footer>
+  </body>
+</html>

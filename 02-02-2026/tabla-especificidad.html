@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabla de Especificidad CSS</title>
+    <link rel="stylesheet" href="tabla-especificidad.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Tabla de Especificidad CSS</h1>
+      <p>
+        La especificidad se calcula como un valor de 4 partes:
+        <strong>(inline, IDs, clases, elementos)</strong>
+      </p>
+    </header>
+
+    <main>
+      <!-- Tabla Principal -->
+      <section class="seccion-tabla">
+        <h2>Valores de Especificidad por Tipo de Selector</h2>
+        <table class="tabla-especificidad">
+          <thead>
+            <tr>
+              <th>Selector</th>
+              <th>Ejemplo</th>
+              <th class="col-inline">Inline</th>
+              <th class="col-id">IDs</th>
+              <th class="col-clase">Clases</th>
+              <th class="col-elemento">Elementos</th>
+              <th>Especificidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Selector Universal -->
+            <tr class="fila-universal">
+              <td>Selector universal</td>
+              <td><code>*</code></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><span class="badge badge-universal">0,0,0,0</span></td>
+            </tr>
+            <!-- Elementos -->
+            <tr class="fila-elemento">
+              <td>Elemento</td>
+              <td><code>p</code>, <code>div</code>, <code>h1</code></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td><span class="badge badge-elemento">0,0,0,1</span></td>
+            </tr>
+            <tr class="fila-elemento">
+              <td>Pseudo-elemento</td>
+              <td><code>::before</code>, <code>::after</code></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td><span class="badge badge-elemento">0,0,0,1</span></td>
+            </tr>
+            <tr class="fila-elemento">
+              <td>Dos elementos</td>
+              <td><code>ul li</code></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td><span class="badge badge-elemento">0,0,0,2</span></td>
+            </tr>
+            <!-- Clases -->
+            <tr class="fila-clase">
+              <td>Clase</td>
+              <td><code>.mi-clase</code></td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td><span class="badge badge-clase">0,0,1,0</span></td>
+            </tr>
+            <tr class="fila-clase">
+              <td>Atributo</td>
+              <td><code>[type="text"]</code></td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td><span class="badge badge-clase">0,0,1,0</span></td>
+            </tr>
+            <tr class="fila-clase">
+              <td>Pseudo-clase</td>
+              <td>
+                <code>:hover</code>, <code>:focus</code>,
+                <code>:nth-child()</code>
+              </td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td><span class="badge badge-clase">0,0,1,0</span></td>
+            </tr>
+            <tr class="fila-clase">
+              <td>Dos clases</td>
+              <td><code>.clase1.clase2</code></td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td><span class="badge badge-clase">0,0,2,0</span></td>
+            </tr>
+            <tr class="fila-clase">
+              <td>Clase + elemento</td>
+              <td><code>.menu li</code></td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>1</td>
+              <td><span class="badge badge-clase">0,0,1,1</span></td>
+            </tr>
+            <!-- IDs -->
+            <tr class="fila-id">
+              <td>ID</td>
+              <td><code>#mi-id</code></td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td><span class="badge badge-id">0,1,0,0</span></td>
+            </tr>
+            <tr class="fila-id">
+              <td>ID + clase</td>
+              <td><code>#header .nav</code></td>
+              <td>0</td>
+              <td>1</td>
+              <td>1</td>
+              <td>0</td>
+              <td><span class="badge badge-id">0,1,1,0</span></td>
+            </tr>
+            <tr class="fila-id">
+              <td>ID + clase + elemento</td>
+              <td><code>#sidebar .widget p</code></td>
+              <td>0</td>
+              <td>1</td>
+              <td>1</td>
+              <td>1</td>
+              <td><span class="badge badge-id">0,1,1,1</span></td>
+            </tr>
+            <tr class="fila-id">
+              <td>Dos IDs</td>
+              <td><code>#page #content</code></td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td><span class="badge badge-id">0,2,0,0</span></td>
+            </tr>
+            <!-- Inline -->
+            <tr class="fila-inline">
+              <td>Estilo inline</td>
+              <td><code>style="color: red"</code></td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><span class="badge badge-inline">1,0,0,0</span></td>
+            </tr>
+            <!-- Important -->
+            <tr class="fila-important">
+              <td>!important</td>
+              <td><code>color: red !important</code></td>
+              <td colspan="4" class="celda-especial">
+                Rompe la cascada normal
+              </td>
+              <td><span class="badge badge-important">∞</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Ejemplos de cálculo -->
+      <section class="seccion-ejemplos">
+        <h2>Ejemplos de Cálculo</h2>
+
+        <div class="ejemplo-calculo">
+          <h3>Ejemplo 1</h3>
+          <code class="selector-ejemplo">nav ul li a:hover</code>
+          <div class="desglose">
+            <div class="item-desglose">
+              <span class="etiqueta">nav</span>
+              <span class="valor">0,0,0,1</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">ul</span>
+              <span class="valor">0,0,0,1</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">li</span>
+              <span class="valor">0,0,0,1</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">a</span>
+              <span class="valor">0,0,0,1</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">:hover</span>
+              <span class="valor">0,0,1,0</span>
+            </div>
+            <div class="resultado">
+              <strong>Total:</strong>
+              <span class="badge badge-clase">0,0,1,4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ejemplo-calculo">
+          <h3>Ejemplo 2</h3>
+          <code class="selector-ejemplo"
+            >#main .container article.featured h2</code
+          >
+          <div class="desglose">
+            <div class="item-desglose">
+              <span class="etiqueta">#main</span>
+              <span class="valor">0,1,0,0</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">.container</span>
+              <span class="valor">0,0,1,0</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">article</span>
+              <span class="valor">0,0,0,1</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">.featured</span>
+              <span class="valor">0,0,1,0</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">h2</span>
+              <span class="valor">0,0,0,1</span>
+            </div>
+            <div class="resultado">
+              <strong>Total:</strong>
+              <span class="badge badge-id">0,1,2,2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ejemplo-calculo">
+          <h3>Ejemplo 3</h3>
+          <code class="selector-ejemplo"
+            >button[type="submit"].btn.btn-primary:active</code
+          >
+          <div class="desglose">
+            <div class="item-desglose">
+              <span class="etiqueta">button</span>
+              <span class="valor">0,0,0,1</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">[type="submit"]</span>
+              <span class="valor">0,0,1,0</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">.btn</span>
+              <span class="valor">0,0,1,0</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">.btn-primary</span>
+              <span class="valor">0,0,1,0</span>
+            </div>
+            <div class="item-desglose">
+              <span class="etiqueta">:active</span>
+              <span class="valor">0,0,1,0</span>
+            </div>
+            <div class="resultado">
+              <strong>Total:</strong>
+              <span class="badge badge-clase">0,0,4,1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reglas importantes -->
+      <section class="seccion-reglas">
+        <h2>Reglas Importantes</h2>
+        <ul class="lista-reglas">
+          <li>
+            <span class="icono">📌</span>
+            <strong>El inline siempre gana</strong> (excepto contra !important)
+          </li>
+          <li>
+            <span class="icono">🔢</span>
+            <strong>Se compara de izquierda a derecha:</strong> 0,1,0,0 >
+            0,0,99,99
+          </li>
+          <li>
+            <span class="icono">⚖️</span>
+            <strong>Si hay empate:</strong> gana la regla que aparece después en
+            el CSS
+          </li>
+          <li>
+            <span class="icono">⚠️</span>
+            <strong>!important rompe todo:</strong> solo otro !important con
+            mayor especificidad lo vence
+          </li>
+          <li>
+            <span class="icono">🚫</span>
+            <strong>El selector universal (*) no suma especificidad</strong>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="index.html">← Volver a La Cascada en CSS</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+/* ===========================================
+   IMPORTANT.CSS - Ejemplos de !important
+   =========================================== */
+
+/* =============================================
+   EJEMPLO 3.1: !important vence a todo
+   
+   Aunque el elemento tiene:
+   - ID (#super-especifico) = 1,0,0
+   - Clase (.clase-especifica) = 0,1,0
+   - Style inline (style="color: black") = 1,0,0,0
+   
+   El !important GANA sobre todo, incluso sobre inline styles
+   ============================================= */
+
+/* Este selector tiene menor especificidad que el inline style,
+   pero !important le da la victoria */
+.clase-especifica {
+  color: red !important;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* =============================================
+   EJEMPLO 3.2: Batalla de !important
+   
+   Cuando hay múltiples !important, la especificidad 
+   vuelve a ser el factor decisivo.
+   
+   .important-batalla = 0,1,0 + !important
+   .demo-important .important-batalla = 0,2,0 + !important
+   
+   Gana el segundo porque tiene mayor especificidad
+   ============================================= */
+
+/* Especificidad: 0,1,0 con !important - PIERDE */
+.important-batalla {
+  color: blue !important;
+  font-size: 18px;
+}
+
+/* Especificidad: 0,2,0 con !important - GANA */
+.demo-important .important-batalla {
+  color: green !important;
+  font-weight: bold;
+}
+
+/* =============================================
+   EJEMPLO 3.3: Orden con !important
+   
+   Cuando hay la misma especificidad y ambos tienen
+   !important, el orden de aparición decide.
+   El último declarado GANA.
+   ============================================= */
+
+/* Primera declaración con !important - PIERDE */
+.important-orden {
+  color: magenta !important;
+  font-size: 18px;
+}
+
+/* Segunda declaración con !important - GANA (viene después) */
+.important-orden {
+  color: cyan !important;
+  font-weight: bold;
+}
+
+/* =============================================
+   ⚠️ CUÁNDO USAR !important (Y CUÁNDO NO)
+   
+   ❌ NO USAR:
+   - Para "ganar" a otros estilos por pereza
+   - En CSS de componentes reutilizables
+   - Como primera solución a conflictos
+   
+   ✅ CASOS ACEPTABLES:
+   - Sobrescribir estilos de librerías externas
+   - Clases de utilidad (ej: .hidden { display: none !important; })
+   - Estilos de accesibilidad críticos
+   - Debugging temporal (luego remover)
+   
+   💡 MEJOR PRÁCTICA:
+   En lugar de usar !important, aumenta la especificidad
+   de tu selector de forma legítima.
+   
+   ============================================= */
+
+/* Ejemplo de clase de utilidad donde !important es aceptable */
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

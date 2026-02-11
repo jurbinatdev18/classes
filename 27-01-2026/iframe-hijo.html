@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Iframe Hijo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 10px;
+        margin: 0;
+        background: #f5f5f5;
+      }
+      a {
+        display: block;
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <p>Contenido dentro del iframe:</p>
+    <a href="otra-pagina.html" target="_parent">target="_parent"</a>
+    <a href="otra-pagina.html" target="_top">target="_top"</a>
+    <a href="otra-pagina.html" target="_self"
+      >target="_self" (dentro del iframe)</a
+    >
+  </body>
+</html>

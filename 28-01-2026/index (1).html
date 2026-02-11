@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Box Model</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Box Model en CSS</h1>
+
+    <!-- Visualización del Box Model -->
+    <section class="ejemplo">
+      <h2>1. Las 4 capas del Box Model</h2>
+      <div class="box-model-demo">
+        <div class="margin-layer">
+          margin
+          <div class="border-layer">
+            border
+            <div class="padding-layer">
+              padding
+              <div class="content-layer">content</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="ejemplo">
+      <h2>2. Content (contenido)</h2>
+      <!-- El área donde va el texto o elementos hijos -->
+      <div class="content-demo">
+        width: 200px<br />
+        height: 100px
+      </div>
+    </section>
+
+    <!-- Padding -->
+    <section class="ejemplo">
+      <h2>3. Padding (relleno interno)</h2>
+      <!-- Espacio entre el contenido y el borde -->
+      <div class="padding-demo">padding: 30px</div>
+    </section>
+
+    <!-- Border -->
+    <section class="ejemplo">
+      <h2>4. Border (borde)</h2>
+      <!-- El borde visible alrededor del elemento -->
+      <div class="border-demo">border: 10px solid</div>
+    </section>
+
+    <!-- Margin -->
+    <section class="ejemplo">
+      <h2>5. Margin (margen externo)</h2>
+      <!-- Espacio entre este elemento y los demás -->
+      <div class="margin-container">
+        <div class="margin-demo">margin: 30px</div>
+      </div>
+    </section>
+
+    <!-- box-sizing -->
+    <section class="ejemplo">
+      <h2>6. box-sizing</h2>
+
+      <!-- content-box: width = solo contenido -->
+      <div class="sizing-container">
+        <div class="content-box-demo">
+          content-box (defecto)<br />
+          width: 200px<br />
+          + padding + border<br />
+          = más de 200px total
+        </div>
+      </div>
+
+      <!-- border-box: width = contenido + padding + border -->
+      <div class="sizing-container">
+        <div class="border-box-demo">
+          border-box<br />
+          width: 200px<br />
+          = 200px total exacto
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparación visual -->
+    <section class="ejemplo">
+      <h2>7. Comparación lado a lado</h2>
+      <div class="comparacion">
+        <div class="caja-a">A: content-box</div>
+        <div class="caja-b">B: border-box</div>
+      </div>
+      <p>Ambas tienen width: 200px, padding: 20px, border: 5px</p>
+    </section>
+
+    <!-- Margin Collapsing -->
+    <section class="ejemplo">
+      <h2>8. Colapso de márgenes (Margin Collapsing)</h2>
+      <p>
+        Cuando dos márgenes verticales se tocan, se colapsan en uno solo (el
+        mayor gana).
+      </p>
+
+      <!-- Caso 1: Hermanos adyacentes -->
+      <h3>Caso 1: Elementos hermanos</h3>
+      <div class="collapse-container">
+        <div class="collapse-box-a">margin-bottom: 30px</div>
+        <!-- Esperarías 50px de espacio, pero solo hay 30px (el mayor) -->
+        <div class="collapse-box-b">margin-top: 20px</div>
+      </div>
+      <p>30px + 20px = <strong>30px</strong> (no 50px)</p>
+
+      <!-- Caso 2: Padre e hijo -->
+      <h3>Caso 2: Padre e hijo</h3>
+      <div class="parent-collapse">
+        <div class="child-collapse">
+          El margin-top del hijo colapsa con el padre
+        </div>
+      </div>
+
+      <!-- Solución: evitar colapso -->
+      <h3>Cómo evitar el colapso</h3>
+      <div class="parent-no-collapse">
+        <div class="child-collapse">
+          Con padding o border en el padre, no colapsa
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

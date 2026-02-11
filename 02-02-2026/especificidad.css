@@ -1,0 +1,105 @@
+/* ===========================================
+   ESPECIFICIDAD.CSS - Ejemplos de especificidad
+   =========================================== */
+
+/* =============================================
+   EJEMPLO 2.1: ELEMENTO vs CLASE
+   Elemento (p) = 0,0,1
+   Clase (.texto-especial) = 0,1,0
+   ============================================= */
+
+/* Especificidad: 0,0,1 - PIERDE */
+p {
+  color: gray;
+}
+
+/* Especificidad: 0,1,0 - GANA */
+.texto-especial {
+  color: green;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* =============================================
+   EJEMPLO 2.2: CLASE vs ID
+   Clase (.texto-clase) = 0,1,0
+   ID (#texto-id) = 1,0,0
+   ============================================= */
+
+/* Especificidad: 0,1,0 - PIERDE */
+.texto-clase {
+  color: orange;
+  font-size: 18px;
+}
+
+/* Especificidad: 1,0,0 - GANA */
+#texto-id {
+  color: purple;
+  font-weight: bold;
+}
+
+/* =============================================
+   EJEMPLO 2.3: COMBINACIÓN DE SELECTORES
+   .parrafo = 0,1,0
+   .contenedor .parrafo = 0,2,0
+   ============================================= */
+
+/* Especificidad: 0,1,0 - PIERDE */
+.parrafo {
+  color: gray;
+  font-size: 18px;
+}
+
+/* Especificidad: 0,2,0 (dos clases) - GANA */
+.contenedor .parrafo {
+  color: orange;
+  font-weight: bold;
+}
+
+/* =============================================
+   EJEMPLO 2.4: SELECTORES COMPLEJOS
+   Calculemos la especificidad:
+   
+   .caja-demo p.texto = 0,2,1
+   - .caja-demo = 0,1,0
+   - p = 0,0,1
+   - .texto = 0,1,0
+   Total: 0,2,1
+   
+   #caja .texto.interno = 1,2,0
+   - #caja = 1,0,0
+   - .texto = 0,1,0
+   - .interno = 0,1,0
+   Total: 1,2,0
+   
+   1,2,0 > 0,2,1 por lo tanto #caja .texto.interno GANA
+   ============================================= */
+
+/* Especificidad: 0,2,1 - PIERDE */
+.caja-demo p.texto {
+  color: teal;
+  font-size: 16px;
+}
+
+/* Especificidad: 1,2,0 - GANA (el ID vale más) */
+#caja .texto.interno {
+  color: hotpink;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* =============================================
+   TABLA DE ESPECIFICIDAD RÁPIDA
+   
+   Selector                    | Especificidad
+   ----------------------------|---------------
+   *                           | 0,0,0
+   elemento                    | 0,0,1
+   .clase                      | 0,1,0
+   [atributo]                  | 0,1,0
+   :pseudo-clase               | 0,1,0
+   #id                         | 1,0,0
+   style=""                    | 1,0,0,0
+   !important                  | Rompe la cascada
+   
+   ============================================= */

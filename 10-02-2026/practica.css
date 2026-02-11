@@ -1,0 +1,692 @@
+/* =========================================================
+   PRACTICA.CSS — Utilidades para practicar Media Queries
+   =========================================================
+   Usa estas clases en practica.html para experimentar
+   con los conceptos del index.html sin escribir CSS.
+   ========================================================= */
+
+/* ================================ */
+/* RESET                            */
+/* ================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.6;
+  color: #1a1a1a;
+  background-color: #f5f5f5;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ================================ */
+/* CONTAINER                        */
+/* ================================ */
+/* Contenedor centrado que crece con el viewport */
+.container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* ================================ */
+/* FLEXBOX                          */
+/* ================================ */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-row {
+  flex-direction: row;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.flex-1 {
+  flex: 1;
+}
+.items-center {
+  align-items: center;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-end {
+  align-items: flex-end;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+
+/* Flex responsivo: columna en mobile → fila en breakpoint */
+@media (min-width: 768px) {
+  .md\:flex-row {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:flex-row {
+    flex-direction: row;
+  }
+}
+
+/* ================================ */
+/* GRID                             */
+/* ================================ */
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-cols-1 {
+  grid-template-columns: 1fr;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Grid responsivo (mobile first) */
+@media (min-width: 480px) {
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ================================ */
+/* GAP                              */
+/* ================================ */
+.gap-sm {
+  gap: 0.5rem;
+}
+.gap {
+  gap: 1rem;
+}
+.gap-lg {
+  gap: 2rem;
+}
+
+/* ================================ */
+/* VISIBILIDAD RESPONSIVA           */
+/* ================================ */
+/* Ocultar por defecto, mostrar en breakpoint */
+.sm\:show,
+.md\:show,
+.lg\:show {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .sm\:show {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:show {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:show {
+    display: block;
+  }
+}
+
+/* Visible por defecto, ocultar en breakpoint */
+@media (min-width: 480px) {
+  .sm\:hide {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:hide {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:hide {
+    display: none;
+  }
+}
+
+/* ================================ */
+/* TEXTO                            */
+/* ================================ */
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.text-right {
+  text-align: right;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+.text-lg {
+  font-size: 1.25rem;
+}
+.text-xl {
+  font-size: 1.5rem;
+}
+.text-2xl {
+  font-size: 2rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+.font-normal {
+  font-weight: 400;
+}
+
+.text-muted {
+  color: #6b7280;
+}
+.text-white {
+  color: #ffffff;
+}
+
+/* Texto responsivo */
+@media (min-width: 768px) {
+  .md\:text-left {
+    text-align: left;
+  }
+  .md\:text-center {
+    text-align: center;
+  }
+  .md\:text-xl {
+    font-size: 1.5rem;
+  }
+  .md\:text-2xl {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:text-2xl {
+    font-size: 2rem;
+  }
+  .lg\:text-3xl {
+    font-size: 2.5rem;
+  }
+}
+
+/* ================================ */
+/* ESPACIADO                        */
+/* ================================ */
+.p-0 {
+  padding: 0;
+}
+.p-sm {
+  padding: 0.5rem;
+}
+.p {
+  padding: 1rem;
+}
+.p-lg {
+  padding: 2rem;
+}
+.px {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.py {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.py-lg {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.m-0 {
+  margin: 0;
+}
+.m-auto {
+  margin: auto;
+}
+.mb {
+  margin-bottom: 1rem;
+}
+.mb-sm {
+  margin-bottom: 0.5rem;
+}
+.mb-lg {
+  margin-bottom: 2rem;
+}
+.mt {
+  margin-top: 1rem;
+}
+.mt-lg {
+  margin-top: 2rem;
+}
+
+/* ================================ */
+/* DIMENSIONES                      */
+/* ================================ */
+.w-full {
+  width: 100%;
+}
+.h-full {
+  height: 100%;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+
+/* Anchos fijos para sidebars */
+.w-sidebar {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .w-sidebar {
+    width: 200px;
+    flex-shrink: 0;
+  }
+}
+
+/* ================================ */
+/* BORDES                           */
+/* ================================ */
+.border {
+  border: 1px solid #e5e7eb;
+}
+.border-2 {
+  border: 2px solid #e5e7eb;
+}
+.border-b {
+  border-bottom: 1px solid #e5e7eb;
+}
+.border-r {
+  border-right: 1px solid #e5e7eb;
+}
+.border-l {
+  border-left: 1px solid #e5e7eb;
+}
+.border-dark {
+  border-color: #374151;
+}
+.rounded {
+  border-radius: 6px;
+}
+.rounded-lg {
+  border-radius: 12px;
+}
+
+/* Border responsivo: cambia de bottom a right en tablet */
+.md\:border-r {
+  border-right: none;
+}
+
+@media (min-width: 768px) {
+  .md\:border-r {
+    border-right: 1px solid #e5e7eb;
+    border-bottom: none;
+  }
+}
+
+/* ================================ */
+/* FONDOS                           */
+/* ================================ */
+.bg-white {
+  background-color: #ffffff;
+}
+.bg-light {
+  background-color: #f5f5f5;
+}
+.bg-dark {
+  background-color: #1a1a1a;
+}
+.bg-primary {
+  background-color: #4f46e5;
+}
+.bg-accent {
+  background-color: #eef2ff;
+}
+
+/* ================================ */
+/* COMPONENTES                      */
+/* ================================ */
+
+/* --- Card --- */
+.card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.card h4,
+.card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+/* --- Header bar --- */
+.header-bar {
+  background: #1a1a1a;
+  color: #f5f5f5;
+  padding: 2rem 1.5rem;
+}
+
+/* --- Section title --- */
+.section-title {
+  font-size: 1.5rem;
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+/* --- Nav list --- */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  color: #1a1a1a;
+  transition: background-color 0.2s;
+}
+
+.nav-list a:hover {
+  background-color: #eef2ff;
+  text-decoration: none;
+  color: #4f46e5;
+}
+
+/* Nav responsiva: columna → fila */
+@media (min-width: 768px) {
+  .md\:nav-row {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  padding: 1rem;
+  background: #f9fafb;
+}
+
+/* --- Badge --- */
+.badge {
+  display: inline-block;
+  padding: 0.2em 0.6em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+/* --- Button --- */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #4f46e5;
+  color: white;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background: #4338ca;
+  text-decoration: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #4f46e5;
+  border: 2px solid #4f46e5;
+}
+
+.btn-outline:hover {
+  background: #4f46e5;
+  color: white;
+}
+
+/* ================================ */
+/* COLOR SCHEME                     */
+/* ================================ */
+/* Clase para forzar modo oscuro en un contenedor */
+.dark-mode {
+  background-color: #1a1a1a;
+  color: #f0f0f0;
+}
+
+.dark-mode .card {
+  background: #2d2d2d;
+  border-color: #404040;
+  color: #f0f0f0;
+}
+
+.dark-mode .card p {
+  color: #d1d5db;
+}
+
+/* Modo oscuro automático según preferencia del sistema */
+@media (prefers-color-scheme: dark) {
+  .auto-dark {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+  }
+
+  .auto-dark .card {
+    background: #2d2d2d;
+    border-color: #404040;
+    color: #f0f0f0;
+  }
+}
+
+/* ================================ */
+/* REDUCED MOTION                   */
+/* ================================ */
+/* Transición base que se respeta con reduced-motion */
+.transition {
+  transition: all 0.3s ease;
+}
+
+.hover\:scale:hover {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition {
+    transition: none;
+  }
+
+  .hover\:scale:hover {
+    transform: none;
+  }
+}
+
+/* ================================ */
+/* PRINT                            */
+/* ================================ */
+.no-print {
+  /* Visible en pantalla */
+}
+
+.only-print {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .only-print {
+    display: block !important;
+  }
+
+  body {
+    font-size: 12pt;
+    color: black;
+    background: white;
+  }
+}
+
+/* ================================ */
+/* INDICADOR DE BREAKPOINT (debug)  */
+/* ================================ */
+/* Agrega la clase .debug-breakpoints al <body>
+   para ver en qué breakpoint estás.               */
+.debug-breakpoints::before {
+  content: '📱 MOBILE (< 480px)';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.4rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  background: #fef3c7;
+  color: #92400e;
+  z-index: 9999;
+  border-top: 2px solid #f59e0b;
+}
+
+@media (min-width: 480px) {
+  .debug-breakpoints::before {
+    content: '📱 MOBILE GRANDE (≥ 480px)';
+    background: #dcfce7;
+    color: #166534;
+    border-color: #22c55e;
+  }
+}
+
+@media (min-width: 768px) {
+  .debug-breakpoints::before {
+    content: '📋 TABLET (≥ 768px)';
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #3b82f6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .debug-breakpoints::before {
+    content: '🖥️ DESKTOP (≥ 1024px)';
+    background: #ede9fe;
+    color: #5b21b6;
+    border-color: #8b5cf6;
+  }
+}
+
+@media (min-width: 1280px) {
+  .debug-breakpoints::before {
+    content: '🖥️ DESKTOP GRANDE (≥ 1280px)';
+    background: #fce7f3;
+    color: #9d174d;
+    border-color: #ec4899;
+  }
+}

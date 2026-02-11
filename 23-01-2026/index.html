@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Combinadores de Selectores CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Combinadores de Selectores CSS</h1>
+
+    <!-- DESCENDIENTE (espacio) -->
+    <section class="ejemplo">
+      <h2>1. Descendiente (espacio)</h2>
+      <p>Selector: <code>div p</code> — Selecciona TODOS los p dentro de div</p>
+
+      <div class="descendiente">
+        <p>Párrafo hijo directo</p>
+        <article>
+          <p>Párrafo nieto (dentro de article)</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HIJO DIRECTO (>) -->
+    <section class="ejemplo">
+      <h2>2. Hijo Directo (&gt;)</h2>
+      <p>
+        Selector: <code>div &gt; p</code> — Selecciona SOLO los p hijos directos
+      </p>
+
+      <div class="hijo-directo">
+        <p>Párrafo hijo directo ✓</p>
+        <article>
+          <p>Párrafo nieto (NO seleccionado)</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HERMANO ADYACENTE (+) -->
+    <section class="ejemplo">
+      <h2>3. Hermano Adyacente (+)</h2>
+      <p>
+        Selector: <code>h3 + p</code> — Selecciona el p inmediatamente después
+        de h3
+      </p>
+
+      <div class="hermano-adyacente">
+        <h3>Título</h3>
+        <p>Primer párrafo después del h3 ✓</p>
+        <p>Segundo párrafo (NO seleccionado)</p>
+      </div>
+    </section>
+
+    <!-- HERMANO GENERAL (~) -->
+    <section class="ejemplo">
+      <h2>4. Hermano General (~)</h2>
+      <p>
+        Selector: <code>h3 ~ p</code> — Selecciona TODOS los p hermanos después
+        de h3
+      </p>
+
+      <div class="hermano-general">
+        <p>Párrafo antes del h3 (NO seleccionado)</p>
+        <h3>Título</h3>
+        <p>Primer párrafo después ✓</p>
+        <span>Un span intermedio</span>
+        <p>Segundo párrafo después ✓</p>
+      </div>
+    </section>
+  </body>
+</html>

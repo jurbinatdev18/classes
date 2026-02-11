@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Herencia en CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Herencia en CSS</h1>
+
+    <!-- Ejemplo 1: Propiedades que SÍ se heredan -->
+    <section class="ejemplo">
+      <h2>1. Propiedades que SÍ se heredan</h2>
+
+      <div class="padre-texto">
+        Este es el elemento padre.
+        <p class="herencia-prueba">
+          Este párrafo hereda el color y la fuente del padre.
+        </p>
+        <span>Este span también hereda las propiedades.</span>
+      </div>
+    </section>
+
+    <!-- Ejemplo 2: Propiedades que NO se heredan -->
+    <section class="ejemplo">
+      <h2>2. Propiedades que NO se heredan</h2>
+
+      <div class="padre-borde">
+        Este div tiene borde y padding.
+        <p>Este párrafo NO hereda el borde ni el padding.</p>
+      </div>
+    </section>
+
+    <!-- Ejemplo 3: Forzar herencia con inherit -->
+    <section class="ejemplo">
+      <h2>3. Forzar herencia con <code>inherit</code></h2>
+
+      <div class="padre-forzar">
+        Padre con borde.
+        <p class="hijo-inherit">
+          Este párrafo usa <code>inherit</code> para heredar el borde.
+        </p>
+      </div>
+    </section>
+
+    <!-- Ejemplo 4: Herencia en cascada (anidamiento) -->
+    <section class="ejemplo">
+      <h2>4. Herencia en cascada</h2>
+
+      <div class="abuelo">
+        Abuelo
+        <div class="padre">
+          Padre
+          <div class="hijo">Hijo - hereda de todos los ancestros</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ejemplo 5: Romper la herencia -->
+    <section class="ejemplo">
+      <h2>5. Romper la herencia</h2>
+
+      <div class="padre-rojo">
+        Texto rojo del padre.
+        <p>Este párrafo hereda el color rojo.</p>
+        <p class="color-propio">Este párrafo tiene su propio color.</p>
+      </div>
+    </section>
+
+    <!-- Ejemplo 6: Valor initial -->
+    <section class="ejemplo">
+      <h2>6. Valor <code>initial</code></h2>
+
+      <div class="padre-initial">
+        Texto azul del padre.
+        <p>Este párrafo hereda el color azul.</p>
+        <p class="hijo-initial">
+          Este usa <code>initial</code> - vuelve al valor por defecto (negro).
+        </p>
+      </div>
+    </section>
+
+    <!-- Ejemplo 7: Valor unset -->
+    <section class="ejemplo">
+      <h2>7. Valor <code>unset</code></h2>
+
+      <div class="padre-unset">
+        Texto naranja del padre.
+        <p class="hijo-unset-color">
+          Color con <code>unset</code> → hereda (porque color SÍ se hereda).
+        </p>
+        <p class="hijo-unset-border">
+          Border con <code>unset</code> → ninguno (porque border NO se hereda).
+        </p>
+      </div>
+    </section>
+
+    <!-- Resumen -->
+    <section class="resumen">
+      <h2>Resumen</h2>
+      <div class="columnas">
+        <div>
+          <h3>Se heredan:</h3>
+          <ul>
+            <li>color</li>
+            <li>font-family</li>
+            <li>font-size</li>
+            <li>line-height</li>
+            <li>text-align</li>
+          </ul>
+        </div>
+        <div>
+          <h3>NO se heredan:</h3>
+          <ul>
+            <li>margin</li>
+            <li>padding</li>
+            <li>border</li>
+            <li>width / height</li>
+            <li>background</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Valores especiales:</h3>
+          <ul>
+            <li><code>inherit</code> - fuerza herencia</li>
+            <li><code>initial</code> - valor por defecto</li>
+            <li><code>unset</code> - hereda o inicial</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

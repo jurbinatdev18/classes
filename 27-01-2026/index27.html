@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tipografía en CSS</title>
+    <!-- Google Fonts - Método 1: link -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Tipografía en CSS</h1>
+
+    <!-- PROPIEDADES BÁSICAS -->
+    <section class="ejemplo">
+      <h2>1. Propiedades Básicas</h2>
+
+      <p class="font-family">font-family: define la fuente</p>
+      <p class="font-size">font-size: tamaño de la fuente</p>
+      <p class="font-weight-light">font-weight: 300 (light)</p>
+      <p class="font-weight-bold">font-weight: 700 (bold)</p>
+      <p class="font-style">font-style: italic</p>
+      <p class="line-height">
+        line-height: espacio entre líneas.<br />Esta es la segunda línea del
+        párrafo.
+      </p>
+      <em></em>
+      <p class="letter-spacing">letter-spacing: espacio entre letras</p>
+    </section>
+
+    <!-- FONT-FAMILY STACK -->
+    <section class="ejemplo">
+      <h2>2. Font Stack (Fuentes de respaldo)</h2>
+
+      <p class="stack-serif">Serif: Georgia, Times, serif</p>
+      <p class="stack-sans">Sans-serif: Arial, Helvetica, sans-serif</p>
+      <p class="stack-mono">Monospace: Consolas, Monaco, monospace</p>
+      <p class="stack-system">System UI: system-ui, sans-serif</p>
+    </section>
+
+    <!-- GOOGLE FONTS -->
+    <section class="ejemplo">
+      <!-- <p class="font-test">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores dolor
+        magni dicta ex blanditiis dolore dolores corrupti animi! Aut voluptates
+        at ipsam quos veniam aspernatur ullam repellat repudiandae praesentium?
+        Cumque!
+      </p> -->
+
+      <h2>3. Google Fonts</h2>
+      <p>Importadas via &lt;link&gt; en el head</p>
+
+      <p class="google-roboto">Roboto - Fuente sans-serif moderna</p>
+      <p class="google-roboto-light">Roboto Light (300)</p>
+      <p class="google-playfair">Playfair Display - Fuente serif elegante</p>
+      <p class="google-playfair-bold">Playfair Display Bold (700)</p>
+    </section>
+
+    <!-- @FONT-FACE -->
+    <section class="ejemplo">
+      <h2>4. @font-face (Fuentes locales)</h2>
+      <p>Para cargar fuentes propias desde archivos</p>
+
+      <div class="code-block">
+        <pre>
+@font-face {
+    font-family: 'MiFuente';
+    src: url('./fonts/mifuente.woff2') format('woff2'),
+         url('./fonts/mifuente.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+            </pre
+        >
+      </div>
+
+      <h3>Formatos de fuente:</h3>
+      <ul>
+        <li><strong>woff2</strong> - El más moderno y comprimido ✓</li>
+        <li><strong>woff</strong> - Buena compatibilidad</li>
+        <li><strong>ttf/otf</strong> - Formatos tradicionales</li>
+      </ul>
+
+      <h3>font-display:</h3>
+      <ul>
+        <li>
+          <strong>swap</strong> - Muestra texto inmediato, cambia cuando carga
+        </li>
+        <li>
+          <strong>block</strong> - Espera a que cargue (puede causar FOIT)
+        </li>
+        <li>
+          <strong>fallback</strong> - Breve espera, luego fallback permanente
+        </li>
+        <li><strong>optional</strong> - Usa fuente solo si ya está en caché</li>
+      </ul>
+    </section>
+
+    <!-- MÚLTIPLES PESOS CON @FONT-FACE -->
+    <section class="ejemplo">
+      <h2>5. Múltiples pesos con @font-face</h2>
+
+      <div class="code-block">
+        <pre>
+/* Peso normal */
+@font-face {
+    font-family: 'MiFuente';
+    src: url('./fonts/mifuente-regular.woff2') format('woff2');
+    font-weight: 400;
+}
+
+/* Peso bold */
+@font-face {
+    font-family: 'MiFuente';
+    src: url('./fonts/mifuente-bold.woff2') format('woff2');
+    font-weight: 700;
+}
+
+/* Uso */
+body { font-family: 'MiFuente', sans-serif; }
+h1 { font-weight: 700; } /* Usa mifuente-bold */
+p { font-weight: 400; }  /* Usa mifuente-regular */
+            </pre
+        >
+      </div>
+    </section>
+
+    <!-- GOOGLE FONTS VIA @IMPORT -->
+    <section class="ejemplo">
+      <h2>6. Google Fonts vía @import</h2>
+      <p>Alternativa al &lt;link&gt; (menos recomendado por rendimiento)</p>
+
+      <div class="code-block">
+        <pre>
+/* Al inicio del CSS */
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+}
+            </pre
+        >
+      </div>
+    </section>
+
+    <!-- UNIDADES DE TAMAÑO -->
+    <section class="ejemplo">
+      <h2>7. Unidades para font-size</h2>
+
+      <div class="parent">
+        <p class="child">
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Assumenda
+          provident, nam architecto ad dolorem quam quas rerum eaque quasi sed,
+          voluptatibus pariatur libero qui eos iusto ratione iste aliquid
+          consequuntur?
+        </p>
+        <p class="child2">
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quo
+          voluptatem adipisci perferendis, velit, dolorem explicabo quia
+          corrupti ipsum hic provident maxime necessitatibus eius. Non
+          praesentium odio consectetur? Fugit, voluptatem dolor!
+        </p>
+      </div>
+
+      <div class="parent2">
+        <p class="child3">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Commodi
+          eveniet amet distinctio quos repudiandae doloremque aspernatur,
+          praesentium perferendis rerum maiores voluptatum facere ipsum fuga
+          dignissimos saepe odit delectus repellendus. Eum.
+        </p>
+      </div>
+      <p class="size-px">16px - Píxeles (absoluto)</p>
+      <p class="size-em">1.2em - Relativo al padre</p>
+      <p class="size-rem">1.2rem - Relativo al root (html)</p>
+      <p class="size-percent">120% - Porcentaje del padre</p>
+    </section>
+  </body>
+</html>

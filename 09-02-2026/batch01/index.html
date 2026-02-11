@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imágenes en HTML y CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Imágenes en HTML y CSS</h1>
+      <p>Guía completa sobre el manejo de imágenes en la web</p>
+    </header>
+
+    <main>
+      <!-- SECCIÓN 1: ATRIBUTOS HTML -->
+      <section class="seccion">
+        <h2>1. Atributos de Imágenes en HTML</h2>
+
+        <article class="concepto">
+          <h3>La etiqueta <code>&lt;img&gt;</code></h3>
+          <p>
+            La etiqueta <code>&lt;img&gt;</code> es un elemento vacío (no tiene
+            etiqueta de cierre) que se utiliza para insertar imágenes en una
+            página web.
+          </p>
+
+          <div class="codigo">
+            <pre><code>&lt;img src="ruta/imagen.jpg" alt="Descripción de la imagen"&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3>Atributo <code>src</code> (source)</h3>
+          <p>
+            Es el atributo <strong>obligatorio</strong> que especifica la ruta o
+            URL de la imagen.
+          </p>
+          <ul>
+            <li>
+              <strong>Ruta relativa:</strong>
+              <code>src="imagenes/foto.jpg"</code>
+            </li>
+            <li>
+              <strong>Ruta absoluta:</strong>
+              <code>src="https://ejemplo.com/foto.jpg"</code>
+            </li>
+          </ul>
+        </article>
+
+        <article class="concepto">
+          <h3>Atributo <code>alt</code> (texto alternativo)</h3>
+          <p>
+            Es un atributo <strong>muy importante</strong> que proporciona texto
+            alternativo para la imagen.
+          </p>
+
+          <div class="importancia">
+            <h4>¿Por qué es importante el alt?</h4>
+            <ul>
+              <li>
+                <strong>Accesibilidad:</strong> Los lectores de pantalla leen
+                este texto para usuarios con discapacidad visual.
+              </li>
+              <li>
+                <strong>SEO:</strong> Los motores de búsqueda usan este texto
+                para entender el contenido de la imagen.
+              </li>
+              <li>
+                <strong>Fallback:</strong> Se muestra cuando la imagen no puede
+                cargarse.
+              </li>
+            </ul>
+          </div>
+
+          <div class="codigo">
+            <pre><code>&lt;!-- ✅ Buen uso del alt --&gt;
+&lt;img src="perro.jpg" alt="Perro golden retriever jugando en el parque"&gt;
+
+&lt;!-- ❌ Mal uso del alt --&gt;
+&lt;img src="perro.jpg" alt="imagen"&gt;
+&lt;img src="perro.jpg" alt="perro.jpg"&gt;
+
+&lt;!-- Para imágenes decorativas, usar alt vacío --&gt;
+&lt;img src="decoracion.png" alt=""&gt;</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3>Atributos <code>width</code> y <code>height</code></h3>
+          <p>Especifican el ancho y alto de la imagen en píxeles.</p>
+
+          <div class="importancia">
+            <h4>¿Por qué usarlos?</h4>
+            <ul>
+              <li>
+                <strong>Reservar espacio:</strong> El navegador reserva el
+                espacio antes de cargar la imagen, evitando "saltos" en el
+                layout.
+              </li>
+              <li>
+                <strong>Cumulative Layout Shift (CLS):</strong> Mejora la
+                métrica de Core Web Vitals al evitar cambios de diseño
+                inesperados.
+              </li>
+              <li>
+                <strong>Rendimiento:</strong> El navegador puede calcular el
+                aspect ratio antes de descargar la imagen.
+              </li>
+            </ul>
+          </div>
+
+          <div class="codigo">
+            <pre><code>&lt;!-- Especificar dimensiones en HTML --&gt;
+&lt;img 
+  src="foto.jpg" 
+  alt="Descripción" 
+  width="800" 
+  height="600"
+&gt;
+
+&lt;!-- El navegador calcula automáticamente el aspect ratio (4:3) --&gt;</code></pre>
+          </div>
+
+          <div class="demo-dimensiones">
+            <h4>Ejemplo visual:</h4>
+            <p>
+              Esta imagen tiene sus dimensiones especificadas en HTML (612 x
+              408):
+            </p>
+            <div class="ejemplo-imagen-real">
+              <img
+                src="./getty.jpg"
+                alt="Ejemplo con dimensiones especificadas"
+                width="612"
+                height="408"
+                class="imagen-con-dimensiones"
+              />
+            </div>
+            <div class="codigo">
+              <pre><code>&lt;img 
+  src="getty.jpg" 
+  alt="Imagen de ejemplo con dimensiones especificadas" 
+  width="612" 
+  height="408"
+&gt;</code></pre>
+            </div>
+          </div>
+
+          <!-- DEMOSTRACIÓN PRÁCTICA: Layout Shift -->
+          <div class="demo-layout-shift">
+            <h4>🧪 Demostración práctica: Layout Shift (CLS)</h4>
+            <p class="instrucciones-demo">
+              <strong>Instrucciones para probar:</strong>
+            </p>
+            <ol class="pasos-demo">
+              <li>Abre las <strong>DevTools</strong> (F12)</li>
+              <li>Ve a la pestaña <strong>Network</strong></li>
+              <li>
+                Selecciona <strong>"Slow 3G"</strong> o
+                <strong>"Fast 3G"</strong> en el throttling
+              </li>
+              <li>Activa <strong>"Disable cache"</strong></li>
+              <li><strong>Recarga la página</strong> (Ctrl + Shift + R)</li>
+              <li>
+                Observa cómo el contenido <strong>salta</strong> en el ejemplo
+                SIN dimensiones
+              </li>
+            </ol>
+
+            <div class="comparativa-layout-shift">
+              <!-- Ejemplo SIN width/height -->
+              <div class="ejemplo-cls malo">
+                <h5>❌ SIN width y height</h5>
+                <p class="descripcion-cls">
+                  El contenido debajo "salta" cuando la imagen carga
+                </p>
+                <div class="contenedor-imagen-cls">
+                  <img
+                    src="https://picsum.photos/seed/demo1/400/300"
+                    alt="Imagen de ejemplo sin dimensiones especificadas"
+                    class="imagen-sin-dimensiones"
+                  />
+                </div>
+                <p class="texto-debajo">
+                  ⬆️ Este texto salta hacia abajo cuando la imagen carga
+                </p>
+                <div class="codigo codigo-pequeno">
+                  <pre><code>&lt;img 
+  src="imagen.jpg" 
+  alt="..."
+&gt;
+&lt;!-- No hay width ni height --&gt;</code></pre>
+                </div>
+              </div>
+
+              <!-- Ejemplo CON width/height -->
+              <div class="ejemplo-cls bueno">
+                <h5>✅ CON width y height</h5>
+                <p class="descripcion-cls">
+                  El espacio se reserva, no hay saltos
+                </p>
+                <div class="contenedor-imagen-cls">
+                  <img
+                    src="https://picsum.photos/seed/demo2/400/300"
+                    alt="Imagen de ejemplo con dimensiones especificadas"
+                    width="400"
+                    height="300"
+                    class="imagen-con-dimensiones"
+                  />
+                </div>
+                <p class="texto-debajo">
+                  ⬆️ Este texto NO salta, el espacio ya está reservado
+                </p>
+                <div class="codigo codigo-pequeno">
+                  <pre><code>&lt;img 
+  src="imagen.jpg" 
+  alt="..."
+  width="400"
+  height="300"
+&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="nota-importante">
+              <p>
+                <strong>💡 Tip:</strong> Aunque uses CSS para hacer la imagen
+                responsive (<code>width: 100%</code>), los atributos HTML
+                <code>width</code> y <code>height</code> siguen siendo
+                importantes. El navegador los usa para calcular el
+                <strong>aspect-ratio</strong> y reservar el espacio correcto.
+              </p>
+            </div>
+
+            <button class="btn-recargar" onclick="recargarImagenes()">
+              🔄 Recargar imágenes (para repetir demo)
+            </button>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3>Atributo <code>loading</code></h3>
+          <p>Controla cómo el navegador carga la imagen.</p>
+          <div class="codigo">
+            <pre><code>&lt;!-- Carga diferida (lazy loading) --&gt;
+&lt;img src="foto.jpg" alt="..." loading="lazy"&gt;
+
+&lt;!-- Carga inmediata (por defecto) --&gt;
+&lt;img src="foto.jpg" alt="..." loading="eager"&gt;</code></pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 2: RASTER VS VECTORIALES -->
+      <section class="seccion">
+        <h2>2. Imágenes Raster vs Vectoriales</h2>
+
+        <div class="comparativa">
+          <article class="tipo-imagen raster">
+            <h3>🖼️ Imágenes Raster (Mapa de bits)</h3>
+            <div class="contenido-tipo">
+              <p>
+                Están compuestas por una cuadrícula de <strong>píxeles</strong>,
+                donde cada píxel tiene un color específico.
+              </p>
+
+              <h4>Características:</h4>
+              <ul>
+                <li>Tienen una <strong>resolución fija</strong></li>
+                <li>
+                  Al ampliarlas, se <strong>pixelan</strong> (pierden calidad)
+                </li>
+                <li>
+                  Ideales para <strong>fotografías</strong> y imágenes con
+                  muchos detalles
+                </li>
+                <li>Tamaño de archivo generalmente <strong>mayor</strong></li>
+              </ul>
+
+              <h4>Formatos comunes:</h4>
+              <p class="formatos">JPEG, PNG, GIF, WebP, AVIF</p>
+
+              <div class="ejemplo-visual">
+                <div class="pixel-grid">
+                  <div class="pixel"></div>
+                  <div class="pixel"></div>
+                  <div class="pixel"></div>
+                  <div class="pixel"></div>
+                  <div class="pixel"></div>
+                  <div class="pixel"></div>
+                  <div class="pixel"></div>
+                  <div class="pixel"></div>
+                  <div class="pixel"></div>
+                </div>
+                <p>Cuadrícula de píxeles</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="tipo-imagen vectorial">
+            <h3>📐 Imágenes Vectoriales</h3>
+            <div class="contenido-tipo">
+              <p>
+                Están definidas por <strong>fórmulas matemáticas</strong> que
+                describen formas, líneas y curvas.
+              </p>
+
+              <h4>Características:</h4>
+              <ul>
+                <li>
+                  <strong>Escalables infinitamente</strong> sin pérdida de
+                  calidad
+                </li>
+                <li>
+                  Ideales para <strong>logos, iconos</strong> e ilustraciones
+                  simples
+                </li>
+                <li>Tamaño de archivo generalmente <strong>menor</strong></li>
+                <li>
+                  Se pueden <strong>manipular con CSS</strong> y JavaScript
+                </li>
+              </ul>
+
+              <h4>Formato principal:</h4>
+              <p class="formatos">SVG (Scalable Vector Graphics)</p>
+
+              <div class="ejemplo-visual">
+                <div class="vector-ejemplo">
+                  <svg viewBox="0 0 100 100" class="svg-demo">
+                    <circle cx="50" cy="50" r="40" fill="#3498db" />
+                  </svg>
+                </div>
+                <p>Definido por matemáticas</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="tabla-comparativa">
+          <h3>Tabla Comparativa</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Característica</th>
+                <th>Raster</th>
+                <th>Vectorial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Composición</td>
+                <td>Píxeles</td>
+                <td>Fórmulas matemáticas</td>
+              </tr>
+              <tr>
+                <td>Escalabilidad</td>
+                <td>Pierde calidad al escalar</td>
+                <td>Escala sin pérdida</td>
+              </tr>
+              <tr>
+                <td>Mejor para</td>
+                <td>Fotografías, imágenes complejas</td>
+                <td>Logos, iconos, ilustraciones</td>
+              </tr>
+              <tr>
+                <td>Edición</td>
+                <td>Photoshop, GIMP</td>
+                <td>Illustrator, Inkscape, Figma</td>
+              </tr>
+              <tr>
+                <td>Tamaño archivo</td>
+                <td>Variable (puede ser grande)</td>
+                <td>Generalmente pequeño</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 3: FORMATOS DE IMAGEN -->
+      <section class="seccion">
+        <h2>3. Formatos de Imagen</h2>
+
+        <article class="formato">
+          <h3>📷 JPEG / JPG</h3>
+          <div class="formato-info">
+            <span class="badge raster">Raster</span>
+            <span class="badge">Compresión con pérdida</span>
+          </div>
+          <p><strong>Joint Photographic Experts Group</strong></p>
+          <ul>
+            <li>
+              Ideal para <strong>fotografías</strong> y imágenes con muchos
+              colores
+            </li>
+            <li>
+              Compresión con pérdida: reduce el tamaño pero pierde algo de
+              calidad
+            </li>
+            <li><strong>No soporta transparencia</strong></li>
+            <li>Soporta millones de colores (24 bits)</li>
+          </ul>
+          <div class="uso-recomendado">
+            <strong>✅ Usar para:</strong> Fotos de productos, fondos
+            fotográficos, imágenes del mundo real
+          </div>
+        </article>
+
+        <article class="formato">
+          <h3>🎨 PNG</h3>
+          <div class="formato-info">
+            <span class="badge raster">Raster</span>
+            <span class="badge">Sin pérdida</span>
+          </div>
+          <p><strong>Portable Network Graphics</strong></p>
+          <ul>
+            <li>Compresión <strong>sin pérdida</strong> de calidad</li>
+            <li><strong>Soporta transparencia</strong> (canal alfa)</li>
+            <li>
+              Ideal para imágenes con
+              <strong>texto, líneas nítidas o transparencias</strong>
+            </li>
+            <li>Archivos más grandes que JPEG para fotografías</li>
+          </ul>
+          <div class="uso-recomendado">
+            <strong>✅ Usar para:</strong> Logos con transparencia, capturas de
+            pantalla, gráficos con texto
+          </div>
+        </article>
+
+        <article class="formato">
+          <h3>🎬 GIF</h3>
+          <div class="formato-info">
+            <span class="badge raster">Raster</span>
+            <span class="badge">Animación</span>
+          </div>
+          <p><strong>Graphics Interchange Format</strong></p>
+          <ul>
+            <li>Limitado a <strong>256 colores</strong></li>
+            <li>Soporta <strong>animaciones</strong> simples</li>
+            <li>Soporta transparencia (pero sin canal alfa)</li>
+            <li>No recomendado para fotografías</li>
+          </ul>
+          <div class="uso-recomendado">
+            <strong>✅ Usar para:</strong> Animaciones simples, memes animados,
+            gráficos con pocos colores
+          </div>
+        </article>
+
+        <article class="formato">
+          <h3>📐 SVG</h3>
+          <div class="formato-info">
+            <span class="badge vectorial">Vectorial</span>
+            <span class="badge">XML</span>
+          </div>
+          <p><strong>Scalable Vector Graphics</strong></p>
+          <ul>
+            <li>Basado en <strong>XML</strong> (código legible)</li>
+            <li><strong>Escalable infinitamente</strong> sin pérdida</li>
+            <li>Se puede <strong>manipular con CSS y JavaScript</strong></li>
+            <li>Puede incluirse directamente en el HTML (inline)</li>
+            <li>Soporta animaciones con CSS</li>
+          </ul>
+          <div class="codigo">
+            <pre><code>&lt;!-- SVG como archivo --&gt;
+&lt;img src="logo.svg" alt="Logo de la empresa"&gt;
+
+&lt;!-- SVG inline --&gt;
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+  &lt;circle cx="50" cy="50" r="40" fill="blue"/&gt;
+&lt;/svg&gt;</code></pre>
+          </div>
+          <div class="uso-recomendado">
+            <strong>✅ Usar para:</strong> Logos, iconos, ilustraciones,
+            gráficos interactivos
+          </div>
+        </article>
+
+        <article class="formato">
+          <h3>🌐 WebP</h3>
+          <div class="formato-info">
+            <span class="badge raster">Raster</span>
+            <span class="badge moderno">Moderno</span>
+          </div>
+          <p><strong>Desarrollado por Google</strong></p>
+          <ul>
+            <li>Combina lo mejor de JPEG y PNG</li>
+            <li>Compresión <strong>con y sin pérdida</strong></li>
+            <li>Soporta <strong>transparencia y animación</strong></li>
+            <li>
+              <strong>25-35% más pequeño</strong> que JPEG/PNG a calidad similar
+            </li>
+            <li>Excelente soporte en navegadores modernos</li>
+          </ul>
+          <div class="ejemplo-formato">
+            <h4>Ejemplo de imagen WebP (260 x 280):</h4>
+            <img
+              src="testing.webp"
+              alt="Ejemplo de imagen en formato WebP"
+              width="260"
+              height="280"
+              class="imagen-formato-ejemplo"
+            />
+          </div>
+          <div class="uso-recomendado">
+            <strong>✅ Usar para:</strong> Casi cualquier imagen en la web
+            moderna
+          </div>
+        </article>
+
+        <article class="formato">
+          <h3>🚀 AVIF</h3>
+          <div class="formato-info">
+            <span class="badge raster">Raster</span>
+            <span class="badge moderno">Más moderno</span>
+          </div>
+          <p><strong>AV1 Image File Format</strong></p>
+          <ul>
+            <li>El formato <strong>más eficiente</strong> actualmente</li>
+            <li><strong>50% más pequeño</strong> que JPEG a calidad similar</li>
+            <li>Soporta transparencia, animación y HDR</li>
+            <li>Soporte creciente en navegadores (Chrome, Firefox, Safari)</li>
+            <li>Codificación más lenta que WebP</li>
+          </ul>
+          <div class="ejemplo-formato">
+            <h4>Ejemplo de imagen AVIF (740 x 740):</h4>
+            <img
+              src="test-file.avif"
+              alt="Ejemplo de imagen en formato AVIF"
+              width="740"
+              height="740"
+              class="imagen-formato-ejemplo cuadrada"
+            />
+          </div>
+          <div class="uso-recomendado">
+            <strong>✅ Usar para:</strong> Máxima optimización cuando el soporte
+            del navegador lo permita
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3>Usando <code>&lt;picture&gt;</code> para múltiples formatos</h3>
+          <p>
+            El elemento <code>&lt;picture&gt;</code> permite ofrecer diferentes
+            formatos según el soporte del navegador:
+          </p>
+          <div class="codigo">
+            <pre><code>&lt;picture&gt;
+  &lt;!-- El navegador usará el primer formato que soporte --&gt;
+  &lt;source srcset="imagen.avif" type="image/avif"&gt;
+  &lt;source srcset="imagen.webp" type="image/webp"&gt;
+  &lt;!-- Fallback para navegadores antiguos --&gt;
+  &lt;img src="imagen.jpg" alt="Descripción de la imagen"&gt;
+&lt;/picture&gt;</code></pre>
+          </div>
+
+          <div class="ejemplo-picture">
+            <h4>Ejemplo real con &lt;picture&gt;:</h4>
+            <p>El navegador elegirá el formato más eficiente que soporte:</p>
+            <picture>
+              <source srcset="test-file.avif" type="image/avif" />
+              <source srcset="testing.webp" type="image/webp" />
+              <img
+                src="getty.jpg"
+                alt="Ejemplo usando el elemento picture"
+                width="612"
+                height="408"
+                class="imagen-picture-ejemplo"
+              />
+            </picture>
+            <div class="codigo">
+              <pre><code>&lt;picture&gt;
+  &lt;source srcset="test-file.avif" type="image/avif"&gt;
+  &lt;source srcset="testing.webp" type="image/webp"&gt;
+  &lt;img src="getty.jpg" alt="Ejemplo usando picture" width="612" height="408"&gt;
+&lt;/picture&gt;</code></pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 4: CSS PARA IMÁGENES -->
+      <section class="seccion">
+        <h2>4. Propiedades CSS para Imágenes</h2>
+
+        <article class="concepto">
+          <h3>Patrón Básico: Imagen Responsiva</h3>
+          <p>El patrón más común para hacer imágenes responsivas:</p>
+          <div class="codigo">
+            <pre><code>img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}</code></pre>
+          </div>
+
+          <h4>Desglose de propiedades:</h4>
+
+          <div class="propiedad">
+            <h5><code>max-width: 100%</code></h5>
+            <p>
+              La imagen nunca será más ancha que su contenedor. Si el contenedor
+              es más pequeño que la imagen, esta se reducirá. Si es más grande,
+              la imagen mantiene su tamaño original.
+            </p>
+          </div>
+
+          <div class="propiedad">
+            <h5><code>height: auto</code></h5>
+            <p>
+              Mantiene la proporción (aspect ratio) de la imagen cuando cambia
+              el ancho. Sin esto, la imagen se distorsionaría.
+            </p>
+          </div>
+
+          <div class="propiedad">
+            <h5><code>display: block</code></h5>
+            <p>
+              Elimina el espacio extra debajo de la imagen. Por defecto, las
+              imágenes son <code>inline</code> y tienen un pequeño espacio
+              inferior para las letras descendentes (como "g" o "p").
+            </p>
+          </div>
+
+          <div class="demo-responsiva">
+            <h4>Demo: Imagen Responsiva</h4>
+            <p>Redimensiona la ventana para ver cómo la imagen se adapta:</p>
+            <div class="contenedor-demo">
+              <img
+                src="getty.jpg"
+                alt="Imagen responsiva que se adapta al contenedor"
+                class="imagen-responsiva-demo"
+              />
+            </div>
+            <div class="codigo">
+              <pre><code>.imagen-responsiva-demo {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>object-fit</code></h3>
+          <p>
+            Controla cómo el contenido de una imagen se ajusta dentro de su
+            contenedor cuando tienen diferentes proporciones.
+          </p>
+
+          <div class="codigo">
+            <pre><code>.imagen {
+  width: 300px;
+  height: 200px;
+  object-fit: cover; /* fill | contain | cover | none | scale-down */
+}</code></pre>
+          </div>
+
+          <div class="object-fit-demos-real">
+            <div class="fit-demo-real">
+              <img
+                src="test-file.avif"
+                alt="object-fit: fill"
+                class="fit-fill"
+              />
+              <code>object-fit: fill</code>
+              <p>
+                Estira la imagen para llenar el contenedor (puede distorsionar)
+              </p>
+            </div>
+
+            <div class="fit-demo-real">
+              <img
+                src="test-file.avif"
+                alt="object-fit: contain"
+                class="fit-contain"
+              />
+              <code>object-fit: contain</code>
+              <p>Escala para caber completa, puede dejar espacios</p>
+            </div>
+
+            <div class="fit-demo-real">
+              <img
+                src="test-file.avif"
+                alt="object-fit: cover"
+                class="fit-cover"
+              />
+              <code>object-fit: cover</code>
+              <p>Escala para cubrir todo, puede recortar</p>
+            </div>
+
+            <div class="fit-demo-real">
+              <img
+                src="test-file.avif"
+                alt="object-fit: none"
+                class="fit-none"
+              />
+              <code>object-fit: none</code>
+              <p>Tamaño original, puede recortarse o dejar espacio</p>
+            </div>
+
+            <div class="fit-demo-real">
+              <img
+                src="test-file.avif"
+                alt="object-fit: scale-down"
+                class="fit-scale-down"
+              />
+              <code>object-fit: scale-down</code>
+              <p>El menor entre none y contain</p>
+            </div>
+          </div>
+
+          <!-- Demo detallada de scale-down -->
+          <div class="scale-down-detalle">
+            <h4>🔍 Entendiendo <code>scale-down</code> en detalle</h4>
+            <p>
+              <code>scale-down</code> elige el resultado
+              <strong>más pequeño</strong> entre <code>none</code> (tamaño
+              original) y <code>contain</code> (escalar para caber). En resumen:
+              <strong>"reduce si es necesario, pero nunca agrandes"</strong>.
+            </p>
+
+            <div class="scale-down-comparativa">
+              <!-- Imagen GRANDE en caja chica -->
+              <div class="scale-down-caso">
+                <h5>Imagen más grande que la caja (600px en caja de 200px)</h5>
+                <div class="scale-down-demos">
+                  <div class="scale-down-demo-item">
+                    <img
+                      src="test-file.avif"
+                      alt="scale-down con imagen grande"
+                      class="fit-scale-down"
+                      style="width: 200px; height: 150px"
+                    />
+                    <code>scale-down</code>
+                    <p>= <code>contain</code> (la reduce para que quepa)</p>
+                  </div>
+                  <div class="scale-down-demo-item">
+                    <img
+                      src="test-file.avif"
+                      alt="contain con imagen grande"
+                      class="fit-contain"
+                      style="width: 200px; height: 150px"
+                    />
+                    <code>contain</code>
+                    <p>Mismo resultado: escala para caber</p>
+                  </div>
+                  <div class="scale-down-demo-item">
+                    <img
+                      src="test-file.avif"
+                      alt="none con imagen grande"
+                      class="fit-none"
+                      style="width: 200px; height: 150px"
+                    />
+                    <code>none</code>
+                    <p>Tamaño original: se desborda/recorta</p>
+                  </div>
+                </div>
+                <p class="scale-down-nota">
+                  ✅ Aquí <code>scale-down</code> actúa como
+                  <code>contain</code>
+                  porque reducir es más pequeño que mostrar a tamaño real.
+                </p>
+              </div>
+
+              <!-- Imagen CHICA en caja grande -->
+              <div class="scale-down-caso">
+                <h5>Imagen pequeña (80x60) en una caja grande (300x200)</h5>
+                <div class="scale-down-demos">
+                  <div class="scale-down-demo-item">
+                    <img
+                      src="small-demo.svg"
+                      alt="scale-down con imagen pequeña"
+                      class="fit-scale-down"
+                      style="width: 300px; height: 200px"
+                    />
+                    <code>scale-down</code>
+                    <p>= <code>none</code>: la deja en 80x60, no la agranda</p>
+                  </div>
+                  <div class="scale-down-demo-item">
+                    <img
+                      src="small-demo.svg"
+                      alt="contain con imagen pequeña"
+                      class="fit-contain"
+                      style="width: 300px; height: 200px"
+                    />
+                    <code>contain</code>
+                    <p>La agranda para llenar lo más posible</p>
+                  </div>
+                  <div class="scale-down-demo-item">
+                    <img
+                      src="small-demo.svg"
+                      alt="none con imagen pequeña"
+                      class="fit-none"
+                      style="width: 300px; height: 200px"
+                    />
+                    <code>none</code>
+                    <p>Tamaño original (80x60), no agranda</p>
+                  </div>
+                </div>
+                <p class="scale-down-nota">
+                  ✅ Aquí <code>scale-down</code> actúa como <code>none</code>
+                  porque el tamaño original (80x60) es más pequeño que lo que
+                  <code>contain</code> haría (agrandar a ~267x200).
+                </p>
+              </div>
+            </div>
+
+            <div class="importancia">
+              <h4>¿Cuándo usar <code>scale-down</code>?</h4>
+              <ul>
+                <li>
+                  Tienes imágenes de <strong>tamaños variados</strong> (algunas
+                  grandes, algunas chicas)
+                </li>
+                <li>
+                  Quieres que las grandes se <strong>reduzcan</strong> para
+                  caber
+                </li>
+                <li>
+                  Pero <strong>no</strong> quieres que las chicas se
+                  <strong>estiren</strong> (evitar pixelado)
+                </li>
+                <li>
+                  Ejemplo típico: galería con imágenes subidas por usuarios
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>object-position</code></h3>
+          <p>
+            Controla <strong>qué parte de la imagen se muestra</strong> cuando
+            hay recorte (con <code>object-fit: cover</code>) o espacio extra
+            (con <code>object-fit: contain</code>).
+          </p>
+
+          <div class="importancia">
+            <h4>⚠️ ¿Cuándo funciona object-position?</h4>
+            <p>
+              <code>object-position</code>
+              <strong>solo tiene efecto visible</strong> cuando:
+            </p>
+            <ul>
+              <li>
+                Usas <code>object-fit: cover</code> → La imagen se recorta, y
+                <code>object-position</code> decide qué parte se ve
+              </li>
+              <li>
+                Usas <code>object-fit: contain</code> → La imagen deja espacios,
+                y <code>object-position</code> decide dónde se ubica
+              </li>
+              <li>
+                Usas <code>object-fit: none</code> → La imagen mantiene su
+                tamaño original y puede recortarse
+              </li>
+            </ul>
+            <p>
+              <strong>No funciona con:</strong>
+              <code>object-fit: fill</code> (la imagen se estira para llenar
+              todo, sin recorte)
+            </p>
+          </div>
+
+          <div class="codigo">
+            <pre><code>.imagen {
+  width: 120px;
+  height: 180px;  /* Contenedor vertical */
+  object-fit: cover;
+  object-position: left; /* Muestra el lado izquierdo de la imagen */
+}</code></pre>
+          </div>
+
+          <h4>
+            Ejemplo: Imagen horizontal (612x408) en contenedor vertical
+            (120x180)
+          </h4>
+          <p>
+            La imagen se recorta por los lados.
+            <code>object-position</code> decide qué lado se muestra:
+          </p>
+
+          <div class="position-demos-vertical">
+            <div class="position-demo-vertical">
+              <img
+                src="getty.jpg"
+                alt="object-position: left"
+                class="position-left-v"
+              />
+              <code>object-position: left</code>
+              <p>Muestra el lado izquierdo</p>
+            </div>
+
+            <div class="position-demo-vertical">
+              <img
+                src="getty.jpg"
+                alt="object-position: center"
+                class="position-center-v"
+              />
+              <code>object-position: center</code>
+              <p>Muestra el centro (default)</p>
+            </div>
+
+            <div class="position-demo-vertical">
+              <img
+                src="getty.jpg"
+                alt="object-position: right"
+                class="position-right-v"
+              />
+              <code>object-position: right</code>
+              <p>Muestra el lado derecho</p>
+            </div>
+          </div>
+
+          <h4>
+            Ejemplo: Imagen vertical (260x280) en contenedor horizontal
+            (200x100)
+          </h4>
+          <p>
+            La imagen se recorta arriba y abajo.
+            <code>object-position</code> decide qué parte vertical se muestra:
+          </p>
+
+          <div class="position-demos-horizontal">
+            <div class="position-demo-horizontal">
+              <img
+                src="testing.webp"
+                alt="object-position: top"
+                class="position-top-h"
+              />
+              <code>object-position: top</code>
+              <p>Muestra la parte superior</p>
+            </div>
+
+            <div class="position-demo-horizontal">
+              <img
+                src="testing.webp"
+                alt="object-position: center"
+                class="position-center-h"
+              />
+              <code>object-position: center</code>
+              <p>Muestra el centro (default)</p>
+            </div>
+
+            <div class="position-demo-horizontal">
+              <img
+                src="testing.webp"
+                alt="object-position: bottom"
+                class="position-bottom-h"
+              />
+              <code>object-position: bottom</code>
+              <p>Muestra la parte inferior</p>
+            </div>
+          </div>
+
+          <h4>Valores personalizados con porcentajes y píxeles</h4>
+          <p>
+            Puedes usar porcentajes o píxeles para posicionar con precisión:
+          </p>
+          <div class="codigo">
+            <pre><code>/* Porcentajes: relativo al espacio disponible */
+object-position: 0% 0%;      /* esquina superior izquierda */
+object-position: 50% 50%;    /* centro (default) */
+object-position: 100% 100%;  /* esquina inferior derecha */
+object-position: 25% 75%;    /* 25% desde la izquierda, 75% desde arriba */
+
+/* Píxeles: desplazamiento absoluto desde la esquina superior izquierda */
+object-position: 0px 0px;    /* esquina superior izquierda */
+object-position: 50px 20px;  /* 50px desde la izquierda, 20px desde arriba */
+object-position: -30px 0px;  /* valores negativos también funcionan */</code></pre>
+          </div>
+
+          <!-- Demos con porcentajes -->
+          <h4>Ejemplos con porcentajes (eje horizontal)</h4>
+          <p>
+            Imagen horizontal (<code>getty.jpg</code> 612x408) en caja cuadrada
+            (150x150). La imagen desborda en el <strong>eje horizontal</strong>,
+            por eso solo se nota el cambio en el primer valor (X):
+          </p>
+
+          <div class="position-demos-custom">
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 0% 0%"
+                style="object-position: 0% 0%"
+              />
+              <code>0% 0%</code>
+              <p>Lado izquierdo</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 50% 0%"
+                style="object-position: 50% 0%"
+              />
+              <code>50% 0%</code>
+              <p>Centro horizontal</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 100% 0%"
+                style="object-position: 100% 0%"
+              />
+              <code>100% 0%</code>
+              <p>Lado derecho</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 25% 0%"
+                style="object-position: 25% 0%"
+              />
+              <code>25% 0%</code>
+              <p>25% desde la izquierda</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 75% 0%"
+                style="object-position: 75% 0%"
+              />
+              <code>75% 0%</code>
+              <p>75% desde la izquierda</p>
+            </div>
+          </div>
+
+          <div class="importancia">
+            <h4>⚠️ ¿Por qué el segundo valor (Y%) no hace nada aquí?</h4>
+            <p>
+              Con <code>object-fit: cover</code>, la imagen se escala para
+              cubrir la caja. Si la imagen es horizontal en una caja cuadrada,
+              solo <strong>desborda en el eje X</strong>
+              (el alto coincide exactamente). La fórmula es:
+            </p>
+            <div class="codigo">
+              <pre><code>posición = (tamaño_caja - tamaño_imagen_escalada) × porcentaje
+
+Eje X: (150 - 225) × 50% = -75 × 0.5 = -37.5px  ✅ hay movimiento
+Eje Y: (150 - 150) × 50% =   0 × 0.5 =     0px  ❌ siempre 0</code></pre>
+            </div>
+            <p>
+              Si no hay desborde en un eje,
+              <strong>cualquier porcentaje × 0 = 0</strong>. Por eso los píxeles
+              sí funcionan: son un desplazamiento directo, no dependen del
+              desborde.
+            </p>
+          </div>
+
+          <h4>Ejemplos con porcentajes (eje vertical)</h4>
+          <p>
+            Imagen vertical (<code>testing.webp</code>) en caja horizontal
+            (200x100). Ahora la imagen desborda en el
+            <strong>eje vertical</strong>, por eso se nota el cambio en el
+            segundo valor (Y):
+          </p>
+
+          <div class="position-demos-custom-horizontal">
+            <div class="position-demo-custom-h">
+              <img
+                src="testing.webp"
+                alt="object-position: 0% 0%"
+                style="object-position: 0% 0%"
+              />
+              <code>0% 0%</code>
+              <p>Parte superior</p>
+            </div>
+
+            <div class="position-demo-custom-h">
+              <img
+                src="testing.webp"
+                alt="object-position: 0% 50%"
+                style="object-position: 0% 50%"
+              />
+              <code>0% 50%</code>
+              <p>Centro vertical</p>
+            </div>
+
+            <div class="position-demo-custom-h">
+              <img
+                src="testing.webp"
+                alt="object-position: 0% 100%"
+                style="object-position: 0% 100%"
+              />
+              <code>0% 100%</code>
+              <p>Parte inferior</p>
+            </div>
+
+            <div class="position-demo-custom-h">
+              <img
+                src="testing.webp"
+                alt="object-position: 0% 25%"
+                style="object-position: 0% 25%"
+              />
+              <code>0% 25%</code>
+              <p>25% desde arriba</p>
+            </div>
+
+            <div class="position-demo-custom-h">
+              <img
+                src="testing.webp"
+                alt="object-position: 0% 75%"
+                style="object-position: 0% 75%"
+              />
+              <code>0% 75%</code>
+              <p>75% desde arriba</p>
+            </div>
+          </div>
+
+          <!-- Demos con píxeles -->
+          <h4>Ejemplos con píxeles</h4>
+          <p>
+            Los píxeles desplazan la imagen desde la esquina superior izquierda.
+            También se pueden usar valores negativos para "mover" la imagen
+            fuera de la caja:
+          </p>
+
+          <div class="position-demos-custom">
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 0px 0px"
+                style="object-position: 0px 0px"
+              />
+              <code>0px 0px</code>
+              <p>Esquina superior izquierda</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 50px 0px"
+                style="object-position: 50px 0px"
+              />
+              <code>50px 0px</code>
+              <p>50px desde la izquierda</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 0px 50px"
+                style="object-position: 0px 50px"
+              />
+              <code>0px 50px</code>
+              <p>50px desde arriba</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: -30px -20px"
+                style="object-position: -30px -20px"
+              />
+              <code>-30px -20px</code>
+              <p>Valores negativos: desplaza afuera</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 80px 60px"
+                style="object-position: 80px 60px"
+              />
+              <code>80px 60px</code>
+              <p>80px izq, 60px arriba</p>
+            </div>
+
+            <div class="position-demo-custom">
+              <img
+                src="getty.jpg"
+                alt="object-position: 50% 20px"
+                style="object-position: 50% 20px"
+              />
+              <code>50% 20px</code>
+              <p>Mezcla: centrado horizontal, 20px vertical</p>
+            </div>
+          </div>
+
+          <div class="ejemplo-practico">
+            <h4>💡 Caso de uso real: Avatares de usuario</h4>
+            <p>
+              Cuando recortas fotos de personas en círculos, usar
+              <code>object-position: top</code> ayuda a centrar la cara en lugar
+              del cuerpo:
+            </p>
+            <div class="codigo">
+              <pre><code>.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top; /* Enfoca en la cara, no en el torso */
+}</code></pre>
+            </div>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>aspect-ratio</code></h3>
+          <p>
+            Define una proporción fija entre el ancho y alto de un elemento, muy
+            útil para reservar espacio y crear layouts consistentes.
+          </p>
+
+          <div class="codigo">
+            <pre><code>.video-container {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Proporción de video HD */
+}
+
+.cuadrado {
+  width: 200px;
+  aspect-ratio: 1 / 1; /* o simplemente: aspect-ratio: 1 */
+}
+
+.foto-vertical {
+  width: 300px;
+  aspect-ratio: 3 / 4;
+}</code></pre>
+          </div>
+
+          <div class="aspect-ratio-demos-real">
+            <div class="ratio-demo-real">
+              <div class="ratio-container ratio-1-1-real">
+                <img src="testing.webp" alt="aspect-ratio 1:1" />
+              </div>
+              <code>aspect-ratio: 1 / 1</code>
+              <p>Cuadrado</p>
+            </div>
+
+            <div class="ratio-demo-real">
+              <div class="ratio-container ratio-16-9-real">
+                <img src="getty.jpg" alt="aspect-ratio 16:9" />
+              </div>
+              <code>aspect-ratio: 16 / 9</code>
+              <p>Video HD</p>
+            </div>
+
+            <div class="ratio-demo-real">
+              <div class="ratio-container ratio-4-3-real">
+                <img src="getty.jpg" alt="aspect-ratio 4:3" />
+              </div>
+              <code>aspect-ratio: 4 / 3</code>
+              <p>Foto clásica</p>
+            </div>
+
+            <div class="ratio-demo-real">
+              <div class="ratio-container ratio-3-4-real">
+                <img src="testing.webp" alt="aspect-ratio 3:4" />
+              </div>
+              <code>aspect-ratio: 3 / 4</code>
+              <p>Retrato</p>
+            </div>
+          </div>
+
+          <div class="uso-recomendado">
+            <strong>💡 Uso común:</strong> Combinado con width: 100% para
+            contenedores de video/imagen que mantienen proporción al cambiar de
+            tamaño.
+          </div>
+        </article>
+
+        <article class="concepto resumen-css">
+          <h3>📋 Resumen: Cuándo usar cada propiedad</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Propiedad</th>
+                <th>Uso principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>max-width: 100%</code></td>
+                <td>Hacer imágenes responsivas que no excedan su contenedor</td>
+              </tr>
+              <tr>
+                <td><code>height: auto</code></td>
+                <td>Mantener proporción al cambiar el ancho</td>
+              </tr>
+              <tr>
+                <td><code>display: block</code></td>
+                <td>Eliminar espacio inferior indeseado</td>
+              </tr>
+              <tr>
+                <td><code>object-fit</code></td>
+                <td>
+                  Controlar cómo la imagen llena un contenedor de tamaño fijo
+                </td>
+              </tr>
+              <tr>
+                <td><code>object-position</code></td>
+                <td>
+                  Posicionar el contenido cuando se recorta con object-fit
+                </td>
+              </tr>
+              <tr>
+                <td><code>aspect-ratio</code></td>
+                <td>Mantener proporción fija del contenedor</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>Guía de Imágenes - HTML & CSS</p>
+    </footer>
+
+    <script>
+      // Función para recargar las imágenes de la demo de Layout Shift
+      function recargarImagenes() {
+        const timestamp = Date.now();
+        const contenedores = document.querySelectorAll(
+          '.contenedor-imagen-cls'
+        );
+
+        contenedores.forEach((contenedor, index) => {
+          const imgVieja = contenedor.querySelector('img');
+          const seed = `demo${timestamp}${index}`;
+
+          // Guardar atributos originales
+          const tieneWidth = imgVieja.hasAttribute('width');
+          const tieneHeight = imgVieja.hasAttribute('height');
+          const alt = imgVieja.alt;
+          const clase = imgVieja.className;
+
+          // Eliminar imagen vieja
+          imgVieja.remove();
+
+          // Crear nueva imagen
+          const nuevaImg = document.createElement('img');
+          nuevaImg.src = `https://picsum.photos/seed/${seed}/400/300`;
+          nuevaImg.alt = alt;
+          nuevaImg.className = clase;
+
+          // Solo agregar width/height si la original los tenía
+          if (tieneWidth) nuevaImg.width = 400;
+          if (tieneHeight) nuevaImg.height = 300;
+
+          // Insertar nueva imagen
+          contenedor.appendChild(nuevaImg);
+        });
+
+        // Scroll suave hacia la sección de demo
+        document.querySelector('.demo-layout-shift').scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+}
+
+.ejemplo {
+  margin-bottom: 30px;
+  padding: 15px;
+  border: 1px solid #ddd;
+}
+
+.ejemplo a {
+  display: block;
+  margin: 8px 0;
+}
+
+iframe {
+  width: 100%;
+  height: 120px;
+  border: 1px solid #ccc;
+}
+
+.resumen {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border: 1px solid #ddd;
+}
+
+.resumen ul {
+  margin: 0;
+  padding-left: 20px;
+}

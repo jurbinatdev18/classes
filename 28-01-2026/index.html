@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Semántico</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- header: encabezado del sitio, logo y navegación principal -->
+    <header>
+      <h1>Mi Sitio Web</h1>
+      <!-- nav: enlaces de navegación -->
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <!-- main: contenido principal único de la página -->
+    <main>
+      <!-- section: agrupa contenido temático relacionado -->
+      <section id="inicio">
+        <h2>Bienvenidos</h2>
+        <p>Esta es la sección principal del sitio.</p>
+      </section>
+
+      <section id="servicios">
+        <h2>Nuestros Servicios</h2>
+
+        <!-- article: contenido independiente, podría existir por sí solo -->
+        <article>
+          <h3>Diseño Web</h3>
+          <p>Creamos sitios web modernos y responsivos.</p>
+        </article>
+
+        <article>
+          <h3>Desarrollo</h3>
+          <p>Desarrollamos aplicaciones a medida.</p>
+        </article>
+      </section>
+
+      <!-- aside: contenido relacionado pero no esencial -->
+      <aside>
+        <h3>Información Adicional</h3>
+        <p>Contenido relacionado pero secundario.</p>
+      </aside>
+
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <!-- address: información de contacto -->
+        <address>
+          Email: info@ejemplo.com<br />
+          Teléfono: +34 123 456 789
+        </address>
+      </section>
+
+      <section>
+        <h2>Otros Elementos Semánticos</h2>
+
+        <!-- figure + figcaption: imagen con su descripción -->
+        <figure>
+          <img
+            src="https://via.placeholder.com/200x100"
+            alt="Imagen de ejemplo"
+          />
+          <figcaption>Descripción de la imagen</figcaption>
+        </figure>
+
+        <!-- details + summary: contenido expandible -->
+        <details>
+          <summary>Haz clic para ver más</summary>
+          <p>Contenido oculto que se puede expandir.</p>
+        </details>
+
+        <!-- time: fecha legible para máquinas y humanos -->
+        <p>
+          El evento será el
+          <time datetime="2026-03-15">15 de marzo de 2026</time>.
+        </p>
+
+        <!-- mark: resalta texto relevante -->
+        <p>Puedes usar <mark>mark</mark> para resaltar texto importante.</p>
+      </section>
+    </main>
+
+    <!-- footer: pie de página, copyright, enlaces secundarios -->
+    <footer>
+      <p>&copy; 2026 Mi Sitio Web</p>
+    </footer>
+  </body>
+</html>

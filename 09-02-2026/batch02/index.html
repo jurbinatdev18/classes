@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Queries en CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Media Queries</h1>
+      <p>Adaptar el layout según el dispositivo</p>
+    </header>
+
+    <main>
+      <!-- SECCIÓN 1: Sintaxis básica -->
+      <section class="seccion">
+        <h2>1. Sintaxis básica</h2>
+
+        <article class="concepto">
+          <h3>¿Qué es una Media Query?</h3>
+          <p>
+            Una media query permite aplicar estilos CSS
+            <strong>condicionalmente</strong>, según características del
+            dispositivo como el ancho de pantalla, la orientación o la
+            resolución.
+          </p>
+
+          <div class="codigo">
+            <pre><code>@media (condición) {
+  /* Estilos que solo se aplican cuando se cumple la condición */
+  .selector {
+    propiedad: valor;
+  }
+}</code></pre>
+          </div>
+
+          <p>El ejemplo más común — cambiar layout según el ancho:</p>
+          <div class="codigo">
+            <pre><code>/* Estilos base (mobile first) */
+.contenedor {
+  display: flex;
+  flex-direction: column;
+}
+
+/* A partir de 768px, cambia a fila */
+@media (min-width: 768px) {
+  .contenedor {
+    flex-direction: row;
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>min-width</code> vs <code>max-width</code></h3>
+
+          <div class="comparativa-mq">
+            <div class="mq-opcion">
+              <h4><code>min-width</code> — Mobile First ✅</h4>
+              <p>
+                Los estilos se aplican desde ese ancho
+                <strong>hacia arriba</strong>. Empiezas con estilos para móvil y
+                vas agregando para pantallas más grandes.
+              </p>
+              <div class="codigo">
+                <pre><code>/* Base: móvil */
+.grid { display: block; }
+
+/* Tablet: 768px en adelante */
+@media (min-width: 768px) {
+  .grid { 
+    display: grid; grid-template-columns: 1fr 1fr; 
+  }
+}
+
+/* Desktop: 1024px en adelante */
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: 1fr 1fr 1fr; }
+}</code></pre>
+              </div>
+            </div>
+
+            <div class="mq-opcion">
+              <h4><code>max-width</code> — Desktop First</h4>
+              <p>
+                Los estilos se aplican desde ese ancho
+                <strong>hacia abajo</strong>. Empiezas con estilos para desktop
+                y vas reduciendo.
+              </p>
+              <div class="codigo">
+                <pre><code>/* Base: desktop */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Tablet: hasta 1024px */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Móvil: hasta 768px */
+@media (max-width: 768px) {
+  .grid { display: block; }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 2: Breakpoints comunes -->
+      <section class="seccion">
+        <h2>2. Breakpoints comunes</h2>
+
+        <article class="concepto">
+          <h3>Rangos típicos</h3>
+          <p>
+            No hay breakpoints "oficiales", pero estos son los más usados en la
+            industria:
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Dispositivo</th>
+                <th>Rango</th>
+                <th>Breakpoint (mobile first)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Móvil pequeño</td>
+                <td>< 480px</td>
+                <td>Base (sin media query)</td>
+              </tr>
+              <tr>
+                <td>Móvil grande</td>
+                <td>480px – 767px</td>
+                <td><code>@media (min-width: 480px)</code></td>
+              </tr>
+              <tr>
+                <td>Tablet</td>
+                <td>768px – 1023px</td>
+                <td><code>@media (min-width: 768px)</code></td>
+              </tr>
+              <tr>
+                <td>Desktop</td>
+                <td>1024px – 1279px</td>
+                <td><code>@media (min-width: 1024px)</code></td>
+              </tr>
+              <tr>
+                <td>Desktop grande</td>
+                <td>≥ 1280px</td>
+                <td><code>@media (min-width: 1280px)</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="nota">
+            <strong>Consejo:</strong> No uses breakpoints para dispositivos
+            específicos. En su lugar, agrega breakpoints
+            <strong>donde tu diseño lo necesite</strong>
+            (cuando el layout se ve mal).
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 3: Ejemplo práctico — Layout responsivo -->
+      <section class="seccion">
+        <h2>3. Ejemplo: Layout responsivo</h2>
+
+        <article class="concepto">
+          <h3>De 1 columna a 3 columnas</h3>
+          <p>
+            Redimensiona el navegador para ver cómo cambia el layout. Las
+            tarjetas pasan de 1 columna (móvil) → 2 columnas (tablet) → 3
+            columnas (desktop):
+          </p>
+
+          <div class="demo-responsive-grid">
+            <div class="card">
+              <h4>Tarjeta 1</h4>
+              <p>Contenido de la primera tarjeta con texto de ejemplo.</p>
+            </div>
+            <div class="card">
+              <h4>Tarjeta 2</h4>
+              <p>Contenido de la segunda tarjeta con texto de ejemplo.</p>
+            </div>
+            <div class="card">
+              <h4>Tarjeta 3</h4>
+              <p>Contenido de la tercera tarjeta con texto de ejemplo.</p>
+            </div>
+            <div class="card">
+              <h4>Tarjeta 4</h4>
+              <p>Contenido de la cuarta tarjeta con texto de ejemplo.</p>
+            </div>
+            <div class="card">
+              <h4>Tarjeta 5</h4>
+              <p>Contenido de la quinta tarjeta con texto de ejemplo.</p>
+            </div>
+            <div class="card">
+              <h4>Tarjeta 6</h4>
+              <p>Contenido de la sexta tarjeta con texto de ejemplo.</p>
+            </div>
+          </div>
+
+          <div class="codigo">
+            <pre><code>/* Base: 1 columna */
+.demo-responsive-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Tablet: 2 columnas */
+@media (min-width: 600px) {
+  .demo-responsive-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Desktop: 3 columnas */
+@media (min-width: 900px) {
+  .demo-responsive-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}</code></pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 4: Ejemplo — Sidebar layout -->
+      <section class="seccion">
+        <h2>4. Ejemplo: Sidebar</h2>
+
+        <article class="concepto">
+          <h3>Sidebar que se apila en móvil</h3>
+          <p>
+            En móvil el sidebar va arriba del contenido. En desktop se coloca al
+            lado. Redimensiona para probarlo:
+          </p>
+
+          <div class="demo-sidebar-layout">
+            <aside class="demo-sidebar">
+              <h4>Sidebar</h4>
+              <ul>
+                <li>Enlace 1</li>
+                <li>Enlace 2</li>
+                <li>Enlace 3</li>
+                <li>Enlace 4</li>
+              </ul>
+            </aside>
+            <div class="demo-content">
+              <h4>Contenido principal</h4>
+              <p>
+                Este es el área de contenido principal. En móvil ocupa todo el
+                ancho y el sidebar se apila arriba. En desktop, el sidebar queda
+                a la izquierda con un ancho fijo de 200px y el contenido ocupa
+                el resto.
+              </p>
+              <p>
+                Este patrón es muy común en dashboards, documentación y paneles
+                de administración.
+              </p>
+            </div>
+          </div>
+
+          <div class="codigo">
+            <pre><code>/* Base: apilado */
+.layout {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar {
+  padding: 1rem;
+  border-bottom: 2px solid #ddd;
+}
+
+/* Desktop: lado a lado */
+@media (min-width: 768px) {
+  .layout {
+    flex-direction: row;
+  }
+
+  .sidebar {
+    width: 200px;
+    flex-shrink: 0;
+    border-bottom: none;
+    border-right: 2px solid #ddd;
+  }
+
+  .content {
+    flex: 1;
+  }
+}</code></pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 5: Ejemplo — Navegación -->
+      <section class="seccion">
+        <h2>5. Ejemplo: Navegación responsiva</h2>
+
+        <article class="concepto">
+          <h3>De vertical a horizontal</h3>
+          <p>
+            Los links de navegación van en columna en móvil y en fila en
+            desktop:
+          </p>
+
+          <nav class="demo-nav">
+            <div class="demo-nav-logo">MiSitio</div>
+            <ul class="demo-nav-links">
+              <li><a href="#">Inicio</a></li>
+              <li><a href="#">Productos</a></li>
+              <li><a href="#">Nosotros</a></li>
+              <li><a href="#">Contacto</a></li>
+            </ul>
+          </nav>
+
+          <div class="codigo">
+            <pre><code>/* Base: vertical */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Desktop: horizontal */
+@media (min-width: 768px) {
+  nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}</code></pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 6: Operadores lógicos -->
+      <section class="seccion">
+        <h2>6. Operadores lógicos</h2>
+
+        <article class="concepto">
+          <h3><code>and</code> — Combinar condiciones</h3>
+          <p>Ambas condiciones deben cumplirse:</p>
+          <div class="codigo">
+            <pre><code>/* Solo entre 768px y 1024px (tablets) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .elemento {
+    font-size: 1.1rem;
+  }
+}
+
+/* Solo pantallas en orientación horizontal */
+@media (min-width: 768px) and (orientation: landscape) {
+  .galeria {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>,</code> (coma) — OR lógico</h3>
+          <p>
+            Se aplica si <strong>cualquiera</strong> de las condiciones se
+            cumple:
+          </p>
+          <div class="codigo">
+            <pre><code>/* Móviles en landscape O tablets en portrait */
+@media (max-width: 767px) and (orientation: landscape),
+       (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>not</code> — Negar condición</h3>
+          <p>Aplica cuando la condición <strong>no</strong> se cumple:</p>
+          <div class="codigo">
+            <pre><code>/* Todo excepto pantallas (ej: impresión) */
+@media not screen {
+  .navegacion {
+    display: none;
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3>Rangos modernos (nivel 4)</h3>
+          <p>
+            La sintaxis moderna usa operadores de comparación, más legible que
+            <code>min-width</code> / <code>max-width</code>:
+          </p>
+          <div class="codigo">
+            <pre><code>/* Sintaxis clásica */
+@media (min-width: 768px) and (max-width: 1024px) { }
+
+/* Sintaxis moderna (equivalente) */
+@media (768px <= width <= 1024px) { }
+
+/* Más ejemplos */
+@media (width >= 1024px) { }   /* igual que min-width: 1024px */
+@media (width < 768px) { }     /* igual que max-width: 767px */</code></pre>
+          </div>
+
+          <div class="nota">
+            <strong>Soporte:</strong> La sintaxis de rangos funciona en todos
+            los navegadores modernos (Chrome 104+, Firefox 63+, Safari 16.4+).
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 7: Media types -->
+      <section class="seccion">
+        <h2>7. Media Types</h2>
+
+        <article class="concepto">
+          <h3>Tipos de medio</h3>
+          <p>
+            Puedes aplicar estilos según el
+            <strong>tipo de dispositivo</strong>:
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Se aplica a</th>
+                <th>Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>screen</code></td>
+                <td>Pantallas (monitores, móviles, tablets)</td>
+                <td>Más común, generalmente implícito</td>
+              </tr>
+              <tr>
+                <td><code>print</code></td>
+                <td>Impresión y vista previa de impresión</td>
+                <td>Ocultar nav, ajustar colores</td>
+              </tr>
+              <tr>
+                <td><code>all</code></td>
+                <td>Todos los dispositivos</td>
+                <td>Es el valor por defecto</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="codigo">
+            <pre><code>/* Estilos solo para impresión */
+@media print {
+  nav, footer, .sidebar {
+    display: none;  /* Ocultar navegación al imprimir */
+  }
+
+  body {
+    font-size: 12pt;
+    color: black;
+    background: white;
+  }
+
+  a {
+    color: black;
+    text-decoration: underline;
+  }
+
+  /* Mostrar las URLs de los enlaces */
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+}</code></pre>
+          </div>
+
+          <div class="nota">
+            <strong>Prueba:</strong> Presiona <kbd>Ctrl + P</kbd> para ver la
+            vista previa de impresión y cómo se aplican los estilos de
+            <code>@media print</code>.
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 8: Otras media features útiles -->
+      <section class="seccion">
+        <h2>8. Otras Media Features</h2>
+
+        <article class="concepto">
+          <h3><code>orientation</code></h3>
+          <p>Detecta si la pantalla está en modo horizontal o vertical:</p>
+          <div class="codigo">
+            <pre><code>@media (orientation: portrait) {
+  /* Pantalla más alta que ancha (móvil vertical) */
+  .galeria { grid-template-columns: 1fr; }
+}
+
+@media (orientation: landscape) {
+  /* Pantalla más ancha que alta */
+  .galeria { grid-template-columns: 1fr 1fr 1fr; }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>prefers-color-scheme</code></h3>
+          <p>Detecta si el usuario tiene modo oscuro activado en su sistema:</p>
+          <div class="codigo">
+            <pre><code>/* Estilos base (modo claro) */
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+}
+
+/* Si el usuario prefiere modo oscuro */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --text: #f0f0f0;
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>prefers-reduced-motion</code></h3>
+          <p>Respeta las preferencias de accesibilidad del usuario:</p>
+          <div class="codigo">
+            <pre><code>/* Animaciones por defecto */
+.elemento {
+  transition: transform 0.3s ease;
+}
+
+/* Si el usuario prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .elemento {
+    transition: none;
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="concepto">
+          <h3><code>hover</code></h3>
+          <p>Detecta si el dispositivo puede hacer hover (ratón vs táctil):</p>
+          <div class="codigo">
+            <pre><code>/* Solo dispositivos con hover (ratón) */
+@media (hover: hover) {
+  .boton:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Dispositivos táctiles (sin hover) */
+@media (hover: none) {
+  .boton {
+    /* Hacer botones más grandes para tocar */
+    padding: 1rem 2rem;
+  }
+}</code></pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 9: Ejemplo completo — Página responsiva -->
+      <section class="seccion">
+        <h2>9. Ejemplo: Página completa responsiva</h2>
+
+        <article class="concepto">
+          <h3>Layout de página con header, nav, contenido y footer</h3>
+          <p>Redimensiona el navegador para ver las 3 etapas del layout:</p>
+
+          <div class="demo-page">
+            <header class="demo-page-header">Header</header>
+            <div class="demo-page-body">
+              <nav class="demo-page-nav">
+                <span>Nav 1</span>
+                <span>Nav 2</span>
+                <span>Nav 3</span>
+              </nav>
+              <main class="demo-page-main">
+                <div class="demo-page-article">
+                  <h4>Artículo principal</h4>
+                  <p>
+                    Contenido del artículo. En mobile todo está apilado. En
+                    tablet el nav va a la izquierda. En desktop aparece también
+                    el aside.
+                  </p>
+                </div>
+              </main>
+              <aside class="demo-page-aside">
+                <h4>Aside</h4>
+                <p>Visible solo en desktop</p>
+              </aside>
+            </div>
+            <footer class="demo-page-footer">Footer</footer>
+          </div>
+
+          <div class="codigo">
+            <pre><code>/* === MOBILE (base) === */
+.page-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.page-nav {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-bottom: 2px solid #ddd;
+}
+
+.page-aside {
+  display: none;  /* Oculto en mobile */
+}
+
+/* === TABLET (≥ 768px) === */
+@media (min-width: 768px) {
+  .page-body {
+    flex-direction: row;
+  }
+
+  .page-nav {
+    flex-direction: column;
+    width: 150px;
+    flex-shrink: 0;
+    border-bottom: none;
+    border-right: 2px solid #ddd;
+  }
+
+  .page-main {
+    flex: 1;
+  }
+}
+
+/* === DESKTOP (≥ 1024px) === */
+@media (min-width: 1024px) {
+  .page-aside {
+    display: block;  /* Visible en desktop */
+    width: 200px;
+    flex-shrink: 0;
+    border-left: 2px solid #ddd;
+  }
+}</code></pre>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 10: Buenas prácticas -->
+      <section class="seccion">
+        <h2>10. Buenas prácticas</h2>
+
+        <article class="concepto">
+          <h3>Checklist</h3>
+          <ul class="checklist">
+            <li>
+              <strong>Mobile first:</strong> Escribe los estilos base para móvil
+              y usa <code>min-width</code> para pantallas más grandes.
+            </li>
+            <li>
+              <strong>No uses breakpoints fijos por dispositivo:</strong>
+              Agrega breakpoints donde tu diseño lo necesite, no donde creas que
+              empieza un "iPhone" o un "iPad".
+            </li>
+            <li>
+              <strong>Usa unidades relativas:</strong>
+              <code>rem</code>, <code>em</code>, <code>%</code>,
+              <code>vw</code> en lugar de <code>px</code> fijos para que el
+              layout sea más fluido.
+            </li>
+            <li>
+              <strong>Prueba en dispositivos reales:</strong>
+              Los emuladores no siempre reflejan el comportamiento real
+              (especialmente hover y touch).
+            </li>
+            <li>
+              <strong>Ordena las media queries de menor a mayor:</strong>
+              Con mobile first, las media queries deben ir de breakpoints
+              pequeños a grandes para que la cascada funcione correctamente.
+            </li>
+            <li>
+              <strong>No dupliques propiedades innecesariamente:</strong>
+              Solo pon en la media query lo que <em>cambia</em>.
+            </li>
+          </ul>
+
+          <h3>Ejemplo: buena vs mala práctica</h3>
+          <div class="comparativa-mq">
+            <div class="mq-opcion">
+              <h4>❌ Duplicando todo</h4>
+              <div class="codigo">
+                <pre><code>@media (min-width: 768px) {
+  .card {
+    padding: 1rem;       /* ya estaba en base */
+    border: 1px solid;   /* ya estaba en base */
+    display: grid;       /* ESTO es lo nuevo */
+    grid-template-columns: 1fr 1fr;
+  }
+}</code></pre>
+              </div>
+            </div>
+            <div class="mq-opcion">
+              <h4>✅ Solo lo que cambia</h4>
+              <div class="codigo">
+                <pre><code>@media (min-width: 768px) {
+  .card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>Media Queries — CSS Responsivo</p>
+    </footer>
+  </body>
+</html>

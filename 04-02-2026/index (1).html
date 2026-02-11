@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Background en CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Background en CSS</h1>
+      <p>Guía completa sobre fondos en CSS</p>
+    </header>
+
+    <main>
+      <!-- SECCIÓN 1: BACKGROUND-COLOR -->
+      <section class="seccion">
+        <h2>1. background-color</h2>
+
+        <article class="concepto">
+          <h3>Definir el color de fondo</h3>
+          <p>
+            La propiedad <code>background-color</code> establece el color de
+            fondo de un elemento. Acepta cualquier valor de color válido en CSS.
+          </p>
+
+          <div class="codigo">
+            <pre><code>/* Diferentes formas de especificar colores */
+.elemento {
+  background-color: red;                    /* Nombre del color */
+  background-color: #3498db;                /* Hexadecimal */
+  background-color: rgb(52, 152, 219);      /* RGB */
+  background-color: rgba(52, 152, 219, 0.5); /* RGBA con transparencia */
+  background-color: hsl(204, 70%, 53%);     /* HSL */
+  background-color: hsla(204, 70%, 53%, 0.5); /* HSLA con transparencia */
+}</code></pre>
+          </div>
+
+          <div class="demo-grid">
+            <div class="demo-color bg-nombre">
+              <span>Nombre: red</span>
+            </div>
+            <div class="demo-color bg-hex">
+              <span>#3498db</span>
+            </div>
+            <div class="demo-color bg-rgb">
+              <span>rgb(46, 204, 113)</span>
+            </div>
+            <div class="demo-color bg-rgba">
+              <span>rgba(155, 89, 182, 0.7)</span>
+            </div>
+            <div class="demo-color bg-hsl">
+              <span>hsl(48, 89%, 50%)</span>
+            </div>
+            <div class="demo-color bg-gradient">
+              <span>Gradiente (linear-gradient)</span>
+            </div>
+          </div>
+
+          <div class="nota">
+            <strong>💡 Nota:</strong> <code>background-color</code> se renderiza
+            <strong>debajo</strong> de cualquier <code>background-image</code>.
+            Es útil como fallback si la imagen no carga.
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 2: BACKGROUND-IMAGE -->
+      <section class="seccion">
+        <h2>2. background-image</h2>
+
+        <article class="concepto">
+          <h3>Agregar imágenes de fondo</h3>
+          <p>
+            La propiedad <code>background-image</code> permite establecer una o
+            más imágenes como fondo de un elemento.
+          </p>
+
+          <div class="codigo">
+            <pre><code>.elemento {
+  background-image: url('imagen.jpg');
+}
+
+/* También acepta gradientes */
+.gradiente {
+  background-image: linear-gradient(to right, #3498db, #2ecc71);
+}</code></pre>
+          </div>
+
+          <h4>Ejemplo con imagen:</h4>
+          <div class="demo-bg-image demo-bg-getty">
+            <span class="label-overlay"
+              >background-image: url('getty.jpg')</span
+            >
+          </div>
+
+          <h4>Ejemplo con gradiente lineal:</h4>
+          <div class="demo-bg-image demo-bg-gradient-linear">
+            <span class="label-overlay"
+              >linear-gradient(to right, #3498db, #2ecc71)</span
+            >
+          </div>
+
+          <h4>Ejemplo con gradiente radial:</h4>
+          <div class="demo-bg-image demo-bg-gradient-radial">
+            <span class="label-overlay"
+              >radial-gradient(circle, #f39c12, #e74c3c)</span
+            >
+          </div>
+
+          <div class="importancia">
+            <h4>⚠️ Importante</h4>
+            <p>
+              Por defecto, <code>background-image</code> se repite tanto
+              horizontal como verticalmente para llenar el elemento. Usa
+              <code>background-repeat</code> para controlar este comportamiento.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 3: BACKGROUND-REPEAT -->
+      <section class="seccion">
+        <h2>3. background-repeat</h2>
+
+        <article class="concepto">
+          <h3>Controlar la repetición del fondo</h3>
+          <p>
+            La propiedad <code>background-repeat</code> define si y cómo se
+            repite la imagen de fondo.
+          </p>
+
+          <div class="codigo">
+            <pre><code>.elemento {
+  background-repeat: repeat;     /* Repite en ambas direcciones (default) */
+  background-repeat: repeat-x;   /* Solo repite horizontalmente */
+  background-repeat: repeat-y;   /* Solo repite verticalmente */
+  background-repeat: no-repeat;  /* No repite */
+  background-repeat: space;      /* Repite sin cortar, con espacio entre */
+  background-repeat: round;      /* Repite ajustando el tamaño */
+}</code></pre>
+          </div>
+
+          <div class="repeat-demos">
+            <div class="repeat-demo">
+              <div class="repeat-box repeat-default">
+                <span>repeat (default)</span>
+              </div>
+              <code>background-repeat: repeat</code>
+            </div>
+
+            <div class="repeat-demo">
+              <div class="repeat-box repeat-x">
+                <span>repeat-x</span>
+              </div>
+              <code>background-repeat: repeat-x</code>
+            </div>
+
+            <div class="repeat-demo">
+              <div class="repeat-box repeat-y">
+                <span>repeat-y</span>
+              </div>
+              <code>background-repeat: repeat-y</code>
+            </div>
+
+            <div class="repeat-demo">
+              <div class="repeat-box no-repeat">
+                <span>no-repeat</span>
+              </div>
+              <code>background-repeat: no-repeat</code>
+            </div>
+
+            <div class="repeat-demo">
+              <div class="repeat-box repeat-space">
+                <span>space</span>
+              </div>
+              <code>background-repeat: space</code>
+            </div>
+
+            <div class="repeat-demo">
+              <div class="repeat-box repeat-round">
+                <span>round</span>
+              </div>
+              <code>background-repeat: round</code>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 4: BACKGROUND-SIZE -->
+      <section class="seccion">
+        <h2>4. background-size</h2>
+
+        <article class="concepto">
+          <h3>Controlar el tamaño de la imagen de fondo</h3>
+          <p>
+            La propiedad <code>background-size</code> especifica el tamaño de
+            las imágenes de fondo. Similar a <code>object-fit</code> para
+            imágenes.
+          </p>
+
+          <div class="codigo">
+            <pre><code>.elemento {
+  background-size: auto;          /* Tamaño original (default) */
+  background-size: cover;         /* Cubre todo el contenedor */
+  background-size: contain;       /* Cabe completa sin recortar */
+  background-size: 100% 100%;     /* Estira para llenar */
+  background-size: 200px 150px;   /* Tamaño específico */
+  background-size: 50%;           /* Porcentaje del contenedor */
+}</code></pre>
+          </div>
+
+          <div class="size-demos">
+            <div class="size-demo">
+              <div class="size-box size-auto"></div>
+              <code>background-size: auto</code>
+              <p>Tamaño original de la imagen</p>
+            </div>
+
+            <div class="size-demo">
+              <div class="size-box size-cover"></div>
+              <code>background-size: cover</code>
+              <p>Cubre todo, puede recortar</p>
+            </div>
+
+            <div class="size-demo">
+              <div class="size-box size-contain"></div>
+              <code>background-size: contain</code>
+              <p>Cabe completa, puede dejar espacio</p>
+            </div>
+
+            <div class="size-demo">
+              <div class="size-box size-stretch"></div>
+              <code>background-size: 100% 100%</code>
+              <p>Estira (puede distorsionar)</p>
+            </div>
+
+            <div class="size-demo">
+              <div class="size-box size-fixed"></div>
+              <code>background-size: 100px 80px</code>
+              <p>Tamaño fijo en píxeles</p>
+            </div>
+
+            <div class="size-demo">
+              <div class="size-box size-percent"></div>
+              <code>background-size: 50%</code>
+              <p>50% del ancho del contenedor</p>
+            </div>
+          </div>
+
+          <div class="nota">
+            <strong>💡 Tip:</strong> <code>cover</code> es ideal para fondos de
+            hero sections. <code>contain</code> es útil cuando necesitas ver la
+            imagen completa.
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 5: BACKGROUND-POSITION -->
+      <section class="seccion">
+        <h2>5. background-position</h2>
+
+        <article class="concepto">
+          <h3>Posicionar la imagen de fondo</h3>
+          <p>
+            La propiedad <code>background-position</code> establece la posición
+            inicial de la imagen de fondo dentro del elemento.
+          </p>
+
+          <div class="codigo">
+            <pre><code>.elemento {
+  background-position: center;           /* Centro */
+  background-position: top left;         /* Esquina superior izquierda */
+  background-position: bottom right;     /* Esquina inferior derecha */
+  background-position: 50% 50%;          /* Centro (porcentajes) */
+  background-position: 20px 40px;        /* Posición exacta en píxeles */
+  background-position: right 20px bottom 10px; /* Offset desde esquinas */
+}</code></pre>
+          </div>
+
+          <h4>Posiciones con palabras clave:</h4>
+          <div class="position-grid">
+            <div class="position-demo pos-top-left">
+              <span>top left</span>
+            </div>
+            <div class="position-demo pos-top-center">
+              <span>top center</span>
+            </div>
+            <div class="position-demo pos-top-right">
+              <span>top right</span>
+            </div>
+            <div class="position-demo pos-center-left">
+              <span>center left</span>
+            </div>
+            <div class="position-demo pos-center-center">
+              <span>center</span>
+            </div>
+            <div class="position-demo pos-center-right">
+              <span>center right</span>
+            </div>
+            <div class="position-demo pos-bottom-left">
+              <span>bottom left</span>
+            </div>
+            <div class="position-demo pos-bottom-center">
+              <span>bottom center</span>
+            </div>
+            <div class="position-demo pos-bottom-right">
+              <span>bottom right</span>
+            </div>
+          </div>
+
+          <h4>Ejemplo práctico con imagen real:</h4>
+          <div class="position-demos-real">
+            <div class="position-real-demo">
+              <div class="position-real-box pos-real-left"></div>
+              <code>background-position: left</code>
+            </div>
+            <div class="position-real-demo">
+              <div class="position-real-box pos-real-center"></div>
+              <code>background-position: center</code>
+            </div>
+            <div class="position-real-demo">
+              <div class="position-real-box pos-real-right"></div>
+              <code>background-position: right</code>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 6: MÚLTIPLES BACKGROUNDS -->
+      <section class="seccion">
+        <h2>6. Múltiples Backgrounds</h2>
+
+        <article class="concepto">
+          <h3>Capas de fondos</h3>
+          <p>
+            CSS permite aplicar <strong>múltiples imágenes de fondo</strong> a
+            un mismo elemento, separándolas con comas. La primera imagen está
+            <strong>encima</strong> de las demás.
+          </p>
+
+          <div class="codigo">
+            <pre><code>.elemento {
+  background-image: 
+    url('imagen-arriba.png'),      /* Capa superior */
+    url('imagen-medio.png'),       /* Capa media */
+    url('imagen-abajo.jpg');       /* Capa inferior */
+  
+  /* Cada propiedad puede tener valores por capa */
+  background-position: 
+    top right,
+    center,
+    bottom left;
+  
+  background-size: 
+    100px,
+    50%,
+    cover;
+  
+  background-repeat: 
+    no-repeat,
+    no-repeat,
+    no-repeat;
+}</code></pre>
+          </div>
+
+          <h4>Ejemplo: Gradiente sobre imagen</h4>
+          <div class="multi-bg-demo gradient-over-image">
+            <span class="label-overlay"
+              >Gradiente semitransparente + Imagen</span
+            >
+          </div>
+          <div class="codigo">
+            <pre><code>background-image: 
+  linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+  url('getty.jpg');
+background-size: cover;</code></pre>
+          </div>
+
+          <h4>Ejemplo: Múltiples imágenes</h4>
+          <div class="multi-bg-demo multiple-images">
+            <span class="label-overlay">Dos imágenes superpuestas</span>
+          </div>
+          <div class="codigo">
+            <pre><code>background-image: 
+  url('testing.webp'),
+  url('getty.jpg');
+background-position: 
+  top left, 
+  center;
+background-size: 
+  150px, 
+  cover;
+background-repeat: 
+  no-repeat, 
+  no-repeat;</code></pre>
+          </div>
+
+          <h4>Ejemplo: Patrón con gradiente</h4>
+          <div class="multi-bg-demo pattern-gradient">
+            <span class="label-overlay">Patrón + Gradiente de fondo</span>
+          </div>
+
+          <div class="importancia">
+            <h4>📚 Orden de las capas</h4>
+            <ul>
+              <li>
+                La <strong>primera imagen</strong> declarada está
+                <strong>arriba</strong> (más visible)
+              </li>
+              <li>
+                La <strong>última imagen</strong> está
+                <strong>abajo</strong> (más al fondo)
+              </li>
+              <li>
+                El <code>background-color</code> siempre está debajo de todas
+                las imágenes
+              </li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 7: BACKGROUND-BLEND-MODE -->
+      <section class="seccion">
+        <h2>7. background-blend-mode</h2>
+
+        <article class="concepto">
+          <h3>Mezclar fondos</h3>
+          <p>
+            La propiedad <code>background-blend-mode</code> define cómo se
+            mezclan las imágenes de fondo entre sí y con el color de fondo.
+            Similar a los modos de fusión en Photoshop.
+          </p>
+
+          <div class="codigo">
+            <pre><code>.elemento {
+  background-image: url('imagen.jpg');
+  background-color: #3498db;
+  background-blend-mode: multiply; /* Modo de mezcla */
+}</code></pre>
+          </div>
+
+          <h4>Modos de mezcla comunes:</h4>
+          <div class="blend-demos">
+            <div class="blend-demo">
+              <div class="blend-box blend-normal"></div>
+              <code>normal</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-multiply"></div>
+              <code>multiply</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-screen"></div>
+              <code>screen</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-overlay"></div>
+              <code>overlay</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-darken"></div>
+              <code>darken</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-lighten"></div>
+              <code>lighten</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-color-dodge"></div>
+              <code>color-dodge</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-color-burn"></div>
+              <code>color-burn</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-hard-light"></div>
+              <code>hard-light</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-soft-light"></div>
+              <code>soft-light</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-difference"></div>
+              <code>difference</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-hue"></div>
+              <code>hue</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-saturation"></div>
+              <code>saturation</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-color"></div>
+              <code>color</code>
+            </div>
+
+            <div class="blend-demo">
+              <div class="blend-box blend-luminosity"></div>
+              <code>luminosity</code>
+            </div>
+          </div>
+
+          <div class="nota">
+            <strong>💡 Uso común:</strong> Aplicar un tinte de color a imágenes
+            usando <code>multiply</code> o <code>overlay</code> con un color de
+            fondo.
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 8: SHORTHAND -->
+      <section class="seccion">
+        <h2>8. Background Shorthand</h2>
+
+        <article class="concepto">
+          <h3>La propiedad <code>background</code></h3>
+          <p>
+            La propiedad <code>background</code> es un shorthand que permite
+            definir todas las propiedades de fondo en una sola declaración.
+          </p>
+
+          <div class="codigo">
+            <pre><code>/* Sintaxis del shorthand */
+background: [color] [image] [position] / [size] [repeat] [attachment] [origin] [clip];
+
+/* Ejemplos prácticos */
+.simple {
+  background: #3498db;
+}
+
+.con-imagen {
+  background: url('imagen.jpg') center / cover no-repeat;
+}
+
+.completo {
+  background: #f0f0f0 url('imagen.jpg') center / cover no-repeat fixed;
+}
+
+/* Múltiples fondos con shorthand */
+.multiple {
+  background: 
+    url('top.png') top right / 100px no-repeat,
+    url('bottom.jpg') center / cover no-repeat;
+}</code></pre>
+          </div>
+
+          <div class="importancia">
+            <h4>⚠️ Orden importante</h4>
+            <ul>
+              <li>
+                <code>position</code> debe ir <strong>antes</strong> de
+                <code>size</code>, separados por <code>/</code>
+              </li>
+              <li>
+                El orden general recomendado es: color, image, position/size,
+                repeat
+              </li>
+              <li>Si omites valores, se usarán los valores por defecto</li>
+            </ul>
+          </div>
+
+          <h4>Comparación: Propiedades individuales vs Shorthand</h4>
+          <div class="comparison-grid">
+            <div class="comparison-box">
+              <h5>Propiedades individuales</h5>
+              <div class="codigo">
+                <pre><code>.elemento {
+  background-color: #2c3e50;
+  background-image: url('getty.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}</code></pre>
+              </div>
+            </div>
+            <div class="comparison-box">
+              <h5>Shorthand equivalente</h5>
+              <div class="codigo">
+                <pre><code>.elemento {
+  background: #2c3e50 url('getty.jpg') center / cover no-repeat;
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <h4>Demo del shorthand:</h4>
+          <div class="shorthand-demo">
+            <span class="label-overlay"
+              >background: #2c3e50 url('getty.jpg') center / cover
+              no-repeat</span
+            >
+          </div>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 9: RESUMEN -->
+      <section class="seccion">
+        <h2>📋 Resumen de Propiedades</h2>
+
+        <article class="concepto resumen">
+          <table>
+            <thead>
+              <tr>
+                <th>Propiedad</th>
+                <th>Función</th>
+                <th>Valores comunes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>background-color</code></td>
+                <td>Color de fondo</td>
+                <td>Cualquier color CSS</td>
+              </tr>
+              <tr>
+                <td><code>background-image</code></td>
+                <td>Imagen de fondo</td>
+                <td><code>url()</code>, gradientes</td>
+              </tr>
+              <tr>
+                <td><code>background-repeat</code></td>
+                <td>Repetición</td>
+                <td>
+                  <code>repeat</code>, <code>no-repeat</code>,
+                  <code>repeat-x</code>, <code>repeat-y</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>background-size</code></td>
+                <td>Tamaño</td>
+                <td>
+                  <code>cover</code>, <code>contain</code>, <code>auto</code>,
+                  px, %
+                </td>
+              </tr>
+              <tr>
+                <td><code>background-position</code></td>
+                <td>Posición</td>
+                <td><code>center</code>, <code>top left</code>, px, %</td>
+              </tr>
+              <tr>
+                <td><code>background-blend-mode</code></td>
+                <td>Modo de mezcla</td>
+                <td>
+                  <code>multiply</code>, <code>overlay</code>,
+                  <code>screen</code>, etc.
+                </td>
+              </tr>
+              <tr>
+                <td><code>background</code></td>
+                <td>Shorthand</td>
+                <td>Combina todas las anteriores</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>Guía de Background - CSS</p>
+    </footer>
+  </body>
+</html>

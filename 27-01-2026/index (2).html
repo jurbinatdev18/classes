@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valores de target</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Valores del atributo <code>target</code></h1>
+
+    <!-- 1. _self -->
+    <section class="ejemplo">
+      <h2>1. <code>_self</code> (por defecto)</h2>
+      <p>Abre en la misma pestaña/ventana.</p>
+      <a href="otra-pagina.html" target="_self">target="_self"</a>
+    </section>
+
+    <!-- 2. _blank -->
+    <section class="ejemplo">
+      <h2>2. <code>_blank</code></h2>
+      <p>Abre en una nueva pestaña/ventana.</p>
+      <a href="otra-pagina.html" target="_blank">target="_blank"</a>
+    </section>
+
+    <!-- 3. _parent -->
+    <section class="ejemplo">
+      <h2>3. <code>_parent</code></h2>
+      <p>Abre en el frame padre. Pruébalo dentro del iframe:</p>
+      <iframe src="iframe-hijo.html"></iframe>
+    </section>
+
+    <!-- 4. _top -->
+    <section class="ejemplo">
+      <h2>4. <code>_top</code></h2>
+      <p>Abre en la ventana completa (sale de todos los frames).</p>
+      <iframe src="iframe-hijo.html"></iframe>
+    </section>
+
+    <!-- 5. nombre personalizado -->
+    <section class="ejemplo">
+      <h2>5. Nombre personalizado</h2>
+      <p>Abre en una ventana/pestaña con nombre específico.</p>
+      <a href="otra-pagina.html" target="mi-ventana"
+        >target="mi-ventana" (1er clic)</a
+      >
+      <a href="https://example.com" target="mi-ventana"
+        >target="mi-ventana" (2do clic - misma ventana)</a
+      >
+    </section>
+
+    <!-- Resumen -->
+    <section class="resumen">
+      <h2>Resumen</h2>
+      <ul>
+        <li><code>_self</code> - misma pestaña (por defecto)</li>
+        <li><code>_blank</code> - nueva pestaña</li>
+        <li><code>_parent</code> - frame padre</li>
+        <li><code>_top</code> - ventana completa</li>
+        <li><code>nombre</code> - ventana con ese nombre</li>
+      </ul>
+    </section>
+  </body>
+</html>

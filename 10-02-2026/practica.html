@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica — Media Queries</title>
+    <link rel="stylesheet" href="practica.css" />
+  </head>
+  <body class="debug-breakpoints">
+    <!-- ============================================ -->
+    <!-- 1. CONTAINER RESPONSIVO                     -->
+    <!-- El .container cambia su max-width según      -->
+    <!-- el breakpoint: 600 → 720 → 960 → 1200px     -->
+    <!-- Redimensiona el navegador para verlo.        -->
+    <!-- ============================================ -->
+
+    <div class="container bg-white border rounded p mb-lg">
+      <h2 class="section-title">Container responsivo</h2>
+      <p>Este contenedor cambia su ancho máximo en cada breakpoint.</p>
+      <p class="text-sm text-muted">
+        600px → 720px (768) → 960px (1024) → 1200px (1280)
+      </p>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- 2. GRID RESPONSIVO (Mobile First)            -->
+    <!-- 1 col (base) → 2 cols (tablet) → 3 cols (desktop) -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Grid responsivo</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+        <div class="card">
+          <h4>Tarjeta 1</h4>
+          <p>Contenido de ejemplo para la primera tarjeta.</p>
+        </div>
+        <div class="card">
+          <h4>Tarjeta 2</h4>
+          <p>Contenido de ejemplo para la segunda tarjeta.</p>
+        </div>
+        <div class="card">
+          <h4>Tarjeta 3</h4>
+          <p>Contenido de ejemplo para la tercera tarjeta.</p>
+        </div>
+        <div class="card">
+          <h4>Tarjeta 4</h4>
+          <p>Contenido de ejemplo para la cuarta tarjeta.</p>
+        </div>
+        <div class="card">
+          <h4>Tarjeta 5</h4>
+          <p>Contenido de ejemplo para la quinta tarjeta.</p>
+        </div>
+        <div class="card">
+          <h4>Tarjeta 6</h4>
+          <p>Contenido de ejemplo para la sexta tarjeta.</p>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ============================================ -->
+    <!-- 3. SIDEBAR LAYOUT                            -->
+    <!-- Apilado en mobile → lado a lado en tablet    -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Sidebar layout</h2>
+      <div class="flex flex-col md:flex-row gap">
+        <aside class="w-sidebar sidebar border-b md:border-r rounded">
+          <h4 class="font-bold mb-sm">Sidebar</h4>
+          <ul class="nav-list">
+            <li><a href="#">Enlace 1</a></li>
+            <li><a href="#">Enlace 2</a></li>
+            <li><a href="#">Enlace 3</a></li>
+            <li><a href="#">Enlace 4</a></li>
+          </ul>
+        </aside>
+        <main class="flex-1 p">
+          <h4 class="font-bold mb-sm">Contenido principal</h4>
+          <p>En mobile el sidebar va arriba. En tablet y desktop va a la izquierda con ancho fijo de 200px.</p>
+          <p class="mt text-muted text-sm">El contenido principal ocupa el espacio restante con flex-1.</p>
+        </main>
+      </div>
+    </div>
+    -->
+
+    <!-- ============================================ -->
+    <!-- 4. NAVEGACIÓN RESPONSIVA                     -->
+    <!-- Vertical en mobile → horizontal en tablet    -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Navegación responsiva</h2>
+      <nav class="flex flex-col md:flex-row items-center justify-between bg-white border rounded p">
+        <div class="font-bold text-lg mb md:mb-sm">MiSitio</div>
+        <ul class="nav-list md:nav-row">
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Productos</a></li>
+          <li><a href="#">Nosotros</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+    -->
+
+    <!-- ============================================ -->
+    <!-- 5. VISIBILIDAD RESPONSIVA                    -->
+    <!-- Elementos que aparecen/desaparecen           -->
+    <!-- según el breakpoint                          -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Visibilidad responsiva</h2>
+      <div class="flex flex-col gap">
+        <div class="card bg-accent">
+          <span class="badge">Siempre visible</span>
+          <p class="mt">Este card se ve en todos los tamaños.</p>
+        </div>
+        <div class="card md:hide">
+          <span class="badge">Solo mobile</span>
+          <p class="mt">Este card desaparece a partir de 768px (md:hide).</p>
+        </div>
+        <div class="card md:show">
+          <span class="badge">Solo tablet+</span>
+          <p class="mt">Este card solo aparece desde 768px (md:show).</p>
+        </div>
+        <div class="card lg:show">
+          <span class="badge">Solo desktop+</span>
+          <p class="mt">Este card solo aparece desde 1024px (lg:show).</p>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ============================================ -->
+    <!-- 6. PÁGINA COMPLETA RESPONSIVA                -->
+    <!-- Header + Nav + Main + Aside + Footer         -->
+    <!-- Mobile: todo apilado                         -->
+    <!-- Tablet: nav lateral + contenido              -->
+    <!-- Desktop: nav + contenido + aside             -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Página completa</h2>
+      <div class="border rounded" style="overflow: hidden;">
+        <header class="header-bar text-center">
+          <h3>Header</h3>
+        </header>
+
+        <div class="flex flex-col md:flex-row">
+          <nav class="w-sidebar sidebar border-b md:border-r no-print">
+            <h4 class="font-bold mb-sm">Nav</h4>
+            <ul class="nav-list">
+              <li><a href="#">Inicio</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Proyectos</a></li>
+            </ul>
+          </nav>
+
+          <main class="flex-1 p">
+            <h4 class="font-bold mb-sm">Contenido principal</h4>
+            <p>En mobile todo está apilado. En tablet el nav va al lado. En desktop también aparece el aside.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap mt">
+              <div class="card">
+                <h4>Artículo 1</h4>
+                <p>Texto de ejemplo.</p>
+              </div>
+              <div class="card">
+                <h4>Artículo 2</h4>
+                <p>Texto de ejemplo.</p>
+              </div>
+            </div>
+          </main>
+
+          <aside class="lg:show w-sidebar sidebar border-l">
+            <h4 class="font-bold mb-sm">Aside</h4>
+            <p class="text-sm text-muted">Solo visible en desktop (lg:show).</p>
+            <div class="mt">
+              <span class="badge">Nuevo</span>
+              <span class="badge">Popular</span>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="bg-dark text-white text-center p-sm text-sm">
+          Footer — Solo visible en pantalla
+          <span class="only-print">Versión impresa</span>
+        </footer>
+      </div>
+    </div>
+    -->
+
+    <!-- ============================================ -->
+    <!-- 7. DARK MODE                                 -->
+    <!-- Forzar modo oscuro con .dark-mode            -->
+    <!-- o automático con .auto-dark                  -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Dark mode</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap">
+        <div class="p rounded">
+          <h4 class="font-bold mb-sm">Modo claro (por defecto)</h4>
+          <div class="card">
+            <h4>Tarjeta clara</h4>
+            <p>Este es el aspecto normal de una card.</p>
+          </div>
+        </div>
+        <div class="dark-mode p rounded">
+          <h4 class="font-bold mb-sm">Modo oscuro (.dark-mode)</h4>
+          <div class="card">
+            <h4>Tarjeta oscura</h4>
+            <p>Esta card hereda los estilos oscuros del contenedor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ============================================ -->
+    <!-- 8. REDUCED MOTION                            -->
+    <!-- Hover con escala que se desactiva si el      -->
+    <!-- usuario prefiere menos movimiento            -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Reduced motion</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap">
+        <div class="card transition hover:scale text-center">
+          <h4>Hover me</h4>
+          <p>Escala al hacer hover. Se desactiva con prefers-reduced-motion.</p>
+        </div>
+        <div class="card transition hover:scale text-center">
+          <h4>Hover me</h4>
+          <p>Escala al hacer hover. Se desactiva con prefers-reduced-motion.</p>
+        </div>
+        <div class="card transition hover:scale text-center">
+          <h4>Hover me</h4>
+          <p>Escala al hacer hover. Se desactiva con prefers-reduced-motion.</p>
+        </div>
+      </div>
+    </div>
+    -->
+
+    <!-- ============================================ -->
+    <!-- 9. PRINT                                     -->
+    <!-- Elementos que se ocultan/muestran solo       -->
+    <!-- al imprimir (Ctrl+P para probar)             -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Print</h2>
+      <div class="flex flex-col gap">
+        <div class="card no-print">
+          <span class="badge">no-print</span>
+          <p class="mt">Este card NO aparece al imprimir. Solo se ve en pantalla.</p>
+        </div>
+        <div class="card">
+          <span class="badge">normal</span>
+          <p class="mt">Este card aparece tanto en pantalla como al imprimir.</p>
+        </div>
+        <div class="only-print">
+          <p>Este texto SOLO aparece al imprimir (Ctrl+P). No lo ves en pantalla.</p>
+        </div>
+        <p class="text-sm text-muted">Presiona Ctrl+P para ver la vista previa de impresión.</p>
+      </div>
+    </div>
+    -->
+
+    <!-- ============================================ -->
+    <!-- 10. TEXTO RESPONSIVO                         -->
+    <!-- El texto cambia de tamaño y alineación       -->
+    <!-- según el breakpoint                          -->
+    <!-- ============================================ -->
+    <!--
+    <div class="container mb-lg">
+      <h2 class="section-title">Texto responsivo</h2>
+      <div class="card text-center md:text-left">
+        <h3 class="text-xl md:text-2xl lg:text-3xl font-bold mb">Título que crece</h3>
+        <p class="text-sm md:text-lg">Este texto cambia de tamaño según el breakpoint. También pasa de centrado a alineado a la izquierda en tablet.</p>
+        <div class="mt">
+          <a href="#" class="btn">Botón de ejemplo</a>
+          <a href="#" class="btn btn-outline">Otro botón</a>
+        </div>
+      </div>
+    </div>
+    -->
+  </body>
+</html>

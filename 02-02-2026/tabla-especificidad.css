@@ -1,0 +1,331 @@
+/* ===========================================
+   TABLA-ESPECIFICIDAD.CSS
+   Estilos para la tabla de especificidad
+   =========================================== */
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: #1a1a2e;
+  color: #eee;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 30px;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Secciones */
+section {
+  background: #16213e;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+section h2 {
+  color: #667eea;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #667eea;
+}
+
+/* ===========================================
+   TABLA PRINCIPAL
+   =========================================== */
+
+.tabla-especificidad {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-especificidad th,
+.tabla-especificidad td {
+  padding: 12px 10px;
+  text-align: center;
+  border-bottom: 1px solid #2a2a4a;
+}
+
+.tabla-especificidad thead th {
+  background: #0f3460;
+  color: #fff;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+.tabla-especificidad tbody tr:hover {
+  background: rgba(102, 126, 234, 0.1);
+}
+
+/* Colores de columnas */
+.col-inline {
+  background: #e94560 !important;
+}
+.col-id {
+  background: #f39c12 !important;
+}
+.col-clase {
+  background: #27ae60 !important;
+}
+.col-elemento {
+  background: #3498db !important;
+}
+
+/* Código */
+code {
+  font-family: 'Consolas', 'Monaco', monospace;
+  background: #2a2a4a;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #f8f8f2;
+  font-size: 0.9rem;
+}
+
+/* Filas por tipo */
+.fila-universal td:first-child {
+  border-left: 4px solid #888;
+}
+.fila-elemento td:first-child {
+  border-left: 4px solid #3498db;
+}
+.fila-clase td:first-child {
+  border-left: 4px solid #27ae60;
+}
+.fila-id td:first-child {
+  border-left: 4px solid #f39c12;
+}
+.fila-inline td:first-child {
+  border-left: 4px solid #e94560;
+}
+.fila-important td:first-child {
+  border-left: 4px solid #9b59b6;
+}
+
+/* Celda especial */
+.celda-especial {
+  background: linear-gradient(90deg, #9b59b6, #8e44ad);
+  color: white;
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* ===========================================
+   BADGES DE ESPECIFICIDAD
+   =========================================== */
+
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-family: 'Consolas', monospace;
+  font-size: 0.85rem;
+}
+
+.badge-universal {
+  background: #555;
+  color: #fff;
+}
+
+.badge-elemento {
+  background: #3498db;
+  color: #fff;
+}
+
+.badge-clase {
+  background: #27ae60;
+  color: #fff;
+}
+
+.badge-id {
+  background: #f39c12;
+  color: #000;
+}
+
+.badge-inline {
+  background: #e94560;
+  color: #fff;
+}
+
+.badge-important {
+  background: linear-gradient(135deg, #9b59b6, #e94560);
+  color: #fff;
+  font-size: 1.2rem;
+}
+
+/* ===========================================
+   EJEMPLOS DE CÁLCULO
+   =========================================== */
+
+.seccion-ejemplos {
+  display: grid;
+  gap: 20px;
+}
+
+.ejemplo-calculo {
+  background: #1a1a2e;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #2a2a4a;
+}
+
+.ejemplo-calculo h3 {
+  color: #667eea;
+  margin-bottom: 15px;
+}
+
+.selector-ejemplo {
+  display: block;
+  background: #2d2d2d;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 1rem;
+  text-align: center;
+  border-left: 4px solid #667eea;
+}
+
+.desglose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-desglose {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #2a2a4a;
+  padding: 10px 15px;
+  border-radius: 8px;
+  min-width: 100px;
+}
+
+.item-desglose .etiqueta {
+  font-family: 'Consolas', monospace;
+  color: #f8f8f2;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.item-desglose .valor {
+  color: #888;
+  font-size: 0.8rem;
+}
+
+.resultado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0f3460;
+  padding: 10px 20px;
+  border-radius: 8px;
+  margin-left: 10px;
+}
+
+.resultado strong {
+  color: #fff;
+}
+
+/* ===========================================
+   LISTA DE REGLAS
+   =========================================== */
+
+.lista-reglas {
+  list-style: none;
+  display: grid;
+  gap: 15px;
+}
+
+.lista-reglas li {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #1a1a2e;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border-left: 4px solid #667eea;
+}
+
+.lista-reglas .icono {
+  font-size: 1.5rem;
+}
+
+.lista-reglas strong {
+  color: #667eea;
+}
+
+/* ===========================================
+   FOOTER
+   =========================================== */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+footer a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: #764ba2;
+  text-decoration: underline;
+}
+
+/* ===========================================
+   RESPONSIVE
+   =========================================== */
+
+@media (max-width: 768px) {
+  .tabla-especificidad {
+    font-size: 0.8rem;
+  }
+
+  .tabla-especificidad th,
+  .tabla-especificidad td {
+    padding: 8px 5px;
+  }
+
+  .desglose {
+    flex-direction: column;
+  }
+
+  .resultado {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+}
